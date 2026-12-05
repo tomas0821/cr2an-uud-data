@@ -1,0 +1,47 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'conv_afm2_sm020'
+  pseudo_dir = '/home/tomas.rojas_s/pseudo'
+  outdir = './tmp'
+  tstress = .true.
+  tprnfor = .true.
+/
+&SYSTEM
+  ibrav = 0
+  nat = 8
+  ntyp = 4
+  ecutwfc = 70.0
+  ecutrho = 560.0
+  occupations = 'smearing'
+  smearing = 'marzari-vanderbilt'
+  degauss = 0.020
+  nspin = 2
+  starting_magnetization(1) = 0.4
+  starting_magnetization(2) = -0.4
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_mode = 'local-TF'
+  mixing_beta = 0.2
+  electron_maxstep = 300
+/
+ATOMIC_SPECIES
+  Cr1  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Cr2  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Ga  69.723  Ga.pbe-dn-kjpaw_psl.1.0.0.UPF
+  N  14.007  N.pbe-n-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+  2.94692066 0.00000000 0.00000000
+  -1.47346033 2.55210815 0.00000000
+  0.00000000 0.00000000 12.22164406
+ATOMIC_POSITIONS crystal
+  Cr1  0.33333333 0.66666667 0.08130342
+  Cr2  0.66666667 0.33333333 0.58130329
+  Cr2  0.66666667 0.33333333 0.91869671
+  Cr1  0.33333333 0.66666667 0.41869658
+  Ga  0.33333333 0.66666667 0.75000000
+  Ga  0.66666667 0.33333333 0.25000000
+  N  -0.00000000 -0.00000000 -0.00000135
+  N  -0.00000000 -0.00000000 0.50000135
+K_POINTS automatic
+  12 12 2 0 0 0

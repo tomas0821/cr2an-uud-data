@@ -1,0 +1,54 @@
+&CONTROL
+  calculation = 'vc-relax'
+  prefix = 'Cr2GaN_afm3_u15'
+  pseudo_dir = '/home/tomas.rojas_s/pseudo'
+  outdir = './tmp'
+  etot_conv_thr = 1.0d-5
+  forc_conv_thr = 1.0d-4
+  nstep = 200
+/
+&SYSTEM
+  ibrav = 4
+  celldm(1) = 5.43296261
+  celldm(3) = 4.44173913
+  nat = 8
+  ntyp = 4
+  ecutwfc = 70.0
+  ecutrho = 560.0
+  occupations = 'smearing'
+  smearing = 'marzari-vanderbilt'
+  degauss = 0.015
+  nspin = 2
+  starting_magnetization(1) = 0.4
+  starting_magnetization(2) = -0.4
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_mode = 'local-TF'
+  mixing_beta = 0.2
+  electron_maxstep = 300
+/
+&IONS
+/
+&CELL
+  cell_dofree = 'ibrav'
+/
+ATOMIC_SPECIES
+  Cr1  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Cr2  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Ga  69.723  Ga.pbe-dn-kjpaw_psl.1.0.0.UPF
+  N  14.007  N.pbe-n-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+  Cr1  0.33333333 0.66666667 0.08600000
+  Cr1  0.66666667 0.33333333 0.58600000
+  Cr2  0.66666667 0.33333333 0.91400000
+  Cr2  0.33333333 0.66666667 0.41400000
+  Ga  0.33333333 0.66666667 0.75000000
+  Ga  0.66666667 0.33333333 0.25000000
+  N  0.00000000 0.00000000 0.00000000
+  N  0.00000000 0.00000000 0.50000000
+K_POINTS automatic
+  12 12 2 0 0 0
+HUBBARD (ortho-atomic)
+  U Cr1-3d 1.5
+  U Cr2-3d 1.5

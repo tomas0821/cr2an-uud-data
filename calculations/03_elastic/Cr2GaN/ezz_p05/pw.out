@@ -1,0 +1,1507 @@
+
+     Program PWSCF v.7.5 starts on  5Jul2026 at 15:22:53 
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+         "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+          URL http://www.quantum-espresso.org", 
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI & OpenMP), running on      16 processor cores
+     Number of MPI processes:                16
+     Threads/MPI process:                     1
+
+     MPI processes distributed on     1 nodes
+     43142 MiB available memory on the printing compute node when the environment starts
+ 
+     Reading input from pw.in
+
+     Current dimensions of program PWSCF are:
+     Max number of different atomic species (ntypx) = 10
+     Max number of k-points (npk) =  40000
+     Max angular momentum in pseudopotentials (lmaxx) =  4
+     file Cr.pbe-spn-kjpaw_psl.1.0.0.UPF: wavefunction(s)  3S 3P 3D renormalized
+     file Ga.pbe-dn-kjpaw_psl.1.0.0.UPF: wavefunction(s)  4S renormalized
+     file N.pbe-n-kjpaw_psl.1.0.0.UPF: wavefunction(s)  2S renormalized
+     file Cr.pbe-spn-kjpaw_psl.1.0.0.UPF: wavefunction(s)  3S 3P 3D renormalized
+     Message from routine setup:
+     using ibrav=0 with symmetry is DISCOURAGED, use correct ibrav instead
+ 
+     K-points division:     npool     =       4
+     R & G space division:  proc/nbgrp/npool/nimage =       4
+     Subspace diagonalization in iterative solution of the eigenvalue problem:
+     a serial algorithm will be used
+
+ 
+     Parallelization info
+     --------------------
+     sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
+     Min         560     282     86                68794    24346    4132
+     Max         561     283     87                68796    24353    4135
+     Sum        2241    1129    347               275179    97393   16537
+ 
+     Using Slab Decomposition
+ 
+
+
+     bravais-lattice index     =            0
+     lattice parameter (alat)  =      10.6651  a.u.
+     unit-cell volume          =    1229.9430 (a.u.)^3
+     number of atoms/cell      =           16
+     number of atomic types    =            4
+     number of electrons       =       184.00
+     number of Kohn-Sham states=          110
+     kinetic-energy cutoff     =      70.0000  Ry
+     charge density cutoff     =     560.0000  Ry
+     scf convergence threshold =      1.0E-08
+     mixing beta               =       0.2000
+     number of iterations used =            8  local-TF  mixing
+     energy convergence thresh.=      1.0E-05
+     force convergence thresh. =      1.0E-04
+     Exchange-correlation= SLA  PW   PBX  PBC
+                           (   1   4   3   4   0   0   0)
+     nstep                     =          200
+
+
+     celldm(1)=  10.665137  celldm(2)=   0.000000  celldm(3)=   0.000000
+     celldm(4)=   0.000000  celldm(5)=   0.000000  celldm(6)=   0.000000
+
+     crystal axes: (cart. coord. in units of alat)
+               a(1) = (   0.999778  -0.021052   0.000000 )  
+               a(2) = (  -0.259060   0.448705   0.000000 )  
+               a(3) = (   0.000000   0.000000   2.287876 )  
+
+     reciprocal axes: (cart. coord. in units 2 pi/alat)
+               b(1) = (  1.012531  0.584585  0.000000 )  
+               b(2) = (  0.047504  2.256060  0.000000 )  
+               b(3) = (  0.000000  0.000000  0.437087 )  
+
+
+     PseudoPot. # 1 for Cr read from file:
+     /home/tomas.rojas_s/pseudo/Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: 198f1a2427a48552563eee314eba32ba
+     Pseudo is Projector augmented-wave + core cor, Zval = 14.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1183 points,  6 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+                l(5) =   2
+                l(6) =   2
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 2 for Ga read from file:
+     /home/tomas.rojas_s/pseudo/Ga.pbe-dn-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: 50ce49cbf7e0a40ad8623bf41840a268
+     Pseudo is Projector augmented-wave + core cor, Zval = 13.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1205 points,  6 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+                l(5) =   2
+                l(6) =   2
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 3 for N  read from file:
+     /home/tomas.rojas_s/pseudo/N.pbe-n-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: 14c48229446f9f2d411169a3abcbc3fa
+     Pseudo is Projector augmented-wave + core cor, Zval =  5.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1085 points,  4 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+     Q(r) pseudized with 0 coefficients 
+
+
+     PseudoPot. # 4 for Cr read from file:
+     /home/tomas.rojas_s/pseudo/Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+     MD5 check sum: 198f1a2427a48552563eee314eba32ba
+     Pseudo is Projector augmented-wave + core cor, Zval = 14.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Shape of augmentation charge: PSQ
+     Using radial grid of 1183 points,  6 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+                l(5) =   2
+                l(6) =   2
+     Q(r) pseudized with 0 coefficients 
+
+
+     atomic species   valence    mass     pseudopotential
+     Cr1              14.00    51.99600     Cr( 1.00)
+     Ga               13.00    69.72300     Ga( 1.00)
+     N                 5.00    14.00700     N ( 1.00)
+     Cr2              14.00    51.99600     Cr( 1.00)
+
+     Starting magnetic structure 
+     atomic species   magnetization
+     Cr1             0.400
+     Ga              0.000
+     N               0.000
+     Cr2            -0.400
+
+      8 Sym. Ops., with inversion, found ( 6 have fractional translation)
+
+
+
+   Cartesian axes
+
+     site n.     atom                  positions (alat units)
+         1        Cr1    tau(   1) = (  -0.0160376   0.2898776   0.2026694  )
+         2        Cr1    tau(   2) = (   0.2568666   0.1483020   1.3466077  )
+         3        Cr1    tau(   3) = (   0.2568666   0.1483020   2.0852070  )
+         4        Cr1    tau(   4) = (  -0.0160376   0.2898776   0.9412688  )
+         5        Ga     tau(   5) = (   0.0027527   0.3007262   1.7159073  )
+         6        Ga     tau(   6) = (   0.2380763   0.1374534   0.5719691  )
+         7        N      tau(   7) = (   0.7407179   0.4276537   2.2878762  )
+         8        N      tau(   8) = (   0.7407179   0.4276537   1.1439385  )
+         9        Cr2    tau(   9) = (   0.4838515   0.2793518   0.2026702  )
+        10        Cr2    tau(  10) = (   0.7567559   0.1377762   1.3466085  )
+        11        Cr2    tau(  11) = (   0.7567559   0.1377762   2.0852062  )
+        12        Cr2    tau(  12) = (   0.4838515   0.2793518   0.9412680  )
+        13        Ga     tau(  13) = (   0.5026400   0.2901993   1.7159073  )
+        14        Ga     tau(  14) = (   0.7379674   0.1269287   0.5719691  )
+        15        N      tau(  15) = (   0.4998895  -0.0105257   0.0000003  )
+        16        N      tau(  16) = (   0.4998895  -0.0105257   1.1439379  )
+
+     number of k points=    50  Marzari-Vanderbilt smearing, width (Ry)=  0.0150
+                       cart. coord. in units 2pi/alat
+        k(    1) = (   0.0000000   0.0000000   0.0000000), wk =   0.0069444
+        k(    2) = (   0.0000000   0.0000000  -0.2185433), wk =   0.0069444
+        k(    3) = (   0.0039587   0.1880050   0.0000000), wk =   0.0277778
+        k(    4) = (   0.0039587   0.1880050  -0.2185433), wk =   0.0277778
+        k(    5) = (   0.0079174   0.3760100   0.0000000), wk =   0.0277778
+        k(    6) = (   0.0079174   0.3760100  -0.2185433), wk =   0.0277778
+        k(    7) = (   0.0118761   0.5640150   0.0000000), wk =   0.0277778
+        k(    8) = (   0.0118761   0.5640150  -0.2185433), wk =   0.0277778
+        k(    9) = (   0.0158347   0.7520200   0.0000000), wk =   0.0277778
+        k(   10) = (   0.0158347   0.7520200  -0.2185433), wk =   0.0277778
+        k(   11) = (   0.0197934   0.9400250   0.0000000), wk =   0.0277778
+        k(   12) = (   0.0197934   0.9400250  -0.2185433), wk =   0.0277778
+        k(   13) = (  -0.0237521  -1.1280300   0.0000000), wk =   0.0069444
+        k(   14) = (  -0.0237521  -1.1280300  -0.2185433), wk =   0.0069444
+        k(   15) = (   0.1687551   0.0974308   0.0000000), wk =   0.0138889
+        k(   16) = (   0.1687551   0.0974308  -0.2185433), wk =   0.0138889
+        k(   17) = (   0.1727138   0.2854358   0.0000000), wk =   0.0277778
+        k(   18) = (   0.1727138   0.2854358  -0.2185433), wk =   0.0277778
+        k(   19) = (   0.1766725   0.4734408   0.0000000), wk =   0.0277778
+        k(   20) = (   0.1766725   0.4734408  -0.2185433), wk =   0.0277778
+        k(   21) = (   0.1806312   0.6614458   0.0000000), wk =   0.0277778
+        k(   22) = (   0.1806312   0.6614458  -0.2185433), wk =   0.0277778
+        k(   23) = (   0.1845899   0.8494508   0.0000000), wk =   0.0138889
+        k(   24) = (   0.1845899   0.8494508  -0.2185433), wk =   0.0138889
+        k(   25) = (   0.1450030  -1.0305992   0.0000000), wk =   0.0138889
+        k(   26) = (   0.1450030  -1.0305992  -0.2185433), wk =   0.0138889
+        k(   27) = (   0.1489617  -0.8425942   0.0000000), wk =   0.0277778
+        k(   28) = (   0.1489617  -0.8425942  -0.2185433), wk =   0.0277778
+        k(   29) = (   0.1529204  -0.6545892   0.0000000), wk =   0.0277778
+        k(   30) = (   0.1529204  -0.6545892  -0.2185433), wk =   0.0277778
+        k(   31) = (   0.1568791  -0.4665842   0.0000000), wk =   0.0277778
+        k(   32) = (   0.1568791  -0.4665842  -0.2185433), wk =   0.0277778
+        k(   33) = (   0.1608378  -0.2785792   0.0000000), wk =   0.0138889
+        k(   34) = (   0.1608378  -0.2785792  -0.2185433), wk =   0.0138889
+        k(   35) = (   0.3375103   0.1948617   0.0000000), wk =   0.0138889
+        k(   36) = (   0.3375103   0.1948617  -0.2185433), wk =   0.0138889
+        k(   37) = (   0.3414690   0.3828667   0.0000000), wk =   0.0277778
+        k(   38) = (   0.3414690   0.3828667  -0.2185433), wk =   0.0277778
+        k(   39) = (   0.3454277   0.5708717   0.0000000), wk =   0.0138889
+        k(   40) = (   0.3454277   0.5708717  -0.2185433), wk =   0.0138889
+        k(   41) = (   0.3137582  -0.9331684   0.0000000), wk =   0.0138889
+        k(   42) = (   0.3137582  -0.9331684  -0.2185433), wk =   0.0138889
+        k(   43) = (   0.3177168  -0.7451634   0.0000000), wk =   0.0277778
+        k(   44) = (   0.3177168  -0.7451634  -0.2185433), wk =   0.0277778
+        k(   45) = (   0.3216755  -0.5571584   0.0000000), wk =   0.0138889
+        k(   46) = (   0.3216755  -0.5571584  -0.2185433), wk =   0.0138889
+        k(   47) = (  -0.5062654  -0.2922925   0.0000000), wk =   0.0069444
+        k(   48) = (  -0.5062654  -0.2922925  -0.2185433), wk =   0.0069444
+        k(   49) = (  -0.5300175  -1.4203225   0.0000000), wk =   0.0069444
+        k(   50) = (  -0.5300175  -1.4203225  -0.2185433), wk =   0.0069444
+
+     Dense  grid:   275179 G-vectors     FFT dimensions: (  90,  45, 192)
+
+     Smooth grid:    97393 G-vectors     FFT dimensions: (  60,  30, 144)
+
+     Estimated max dynamical RAM per process >     282.06 MB
+
+     Estimated total dynamical RAM >       4.01 GB
+
+     Check: negative core charge=   -0.000002
+     Generating pointlists ...
+     new r_m :   0.1461 (alat units)  1.5577 (a.u.) for type    1
+     new r_m :   0.1921 (alat units)  2.0490 (a.u.) for type    2
+     new r_m :   0.1461 (alat units)  1.5577 (a.u.) for type    3
+     new r_m :   0.1461 (alat units)  1.5577 (a.u.) for type    4
+
+     Initial potential from superposition of free atoms
+
+     starting charge     183.9820, renormalised to     184.0000
+     Starting wfcs are  132 randomized atomic wfcs
+     Checking if some PAW data can be deallocated... 
+
+     total cpu time spent up to now is        6.0 secs
+
+     Self-consistent Calculation
+
+     iteration #  1     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.00E-02,  avg # of iterations =  2.0
+
+     total cpu time spent up to now is       19.2 secs
+
+     total energy              =   -3209.95706996 Ry
+     estimated scf accuracy    <       4.59585250 Ry
+
+     total magnetization       =     0.14 Bohr mag/cell
+     absolute magnetization    =    27.61 Bohr mag/cell
+
+     iteration #  2     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  2.50E-03,  avg # of iterations =  1.0
+
+     total cpu time spent up to now is       30.3 secs
+
+     total energy              =   -3210.01735873 Ry
+     estimated scf accuracy    <       2.79918908 Ry
+
+     total magnetization       =     0.07 Bohr mag/cell
+     absolute magnetization    =    26.56 Bohr mag/cell
+
+     iteration #  3     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.52E-03,  avg # of iterations =  2.8
+
+     total cpu time spent up to now is       44.3 secs
+
+     total energy              =   -3210.49859897 Ry
+     estimated scf accuracy    <       0.33082260 Ry
+
+     total magnetization       =     0.04 Bohr mag/cell
+     absolute magnetization    =    23.06 Bohr mag/cell
+
+     iteration #  4     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.80E-04,  avg # of iterations =  7.4
+
+     total cpu time spent up to now is       65.9 secs
+
+     total energy              =   -3210.64932243 Ry
+     estimated scf accuracy    <       0.19722524 Ry
+
+     total magnetization       =     0.03 Bohr mag/cell
+     absolute magnetization    =    21.18 Bohr mag/cell
+
+     iteration #  5     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.07E-04,  avg # of iterations =  3.6
+
+     total cpu time spent up to now is       80.5 secs
+
+     total energy              =   -3210.69390381 Ry
+     estimated scf accuracy    <       0.06408834 Ry
+
+     total magnetization       =     0.03 Bohr mag/cell
+     absolute magnetization    =    20.38 Bohr mag/cell
+
+     iteration #  6     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     c_bands:  1 eigenvalues not converged
+     c_bands:  1 eigenvalues not converged
+     ethr =  3.48E-05,  avg # of iterations = 11.2
+
+     total cpu time spent up to now is      106.6 secs
+
+     total energy              =   -3210.73179182 Ry
+     estimated scf accuracy    <       0.03558199 Ry
+
+     total magnetization       =     0.02 Bohr mag/cell
+     absolute magnetization    =    18.59 Bohr mag/cell
+
+     iteration #  7     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.93E-05,  avg # of iterations =  2.3
+
+     total cpu time spent up to now is      119.4 secs
+
+     total energy              =   -3210.73350025 Ry
+     estimated scf accuracy    <       0.03385340 Ry
+
+     total magnetization       =     0.02 Bohr mag/cell
+     absolute magnetization    =    18.51 Bohr mag/cell
+
+     iteration #  8     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.84E-05,  avg # of iterations =  5.2
+
+     total cpu time spent up to now is      136.6 secs
+
+     total energy              =   -3210.74055127 Ry
+     estimated scf accuracy    <       0.00501677 Ry
+
+     total magnetization       =     0.01 Bohr mag/cell
+     absolute magnetization    =    18.03 Bohr mag/cell
+
+     iteration #  9     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     c_bands:  2 eigenvalues not converged
+     c_bands:  1 eigenvalues not converged
+     c_bands:  1 eigenvalues not converged
+     c_bands:  2 eigenvalues not converged
+     c_bands:  2 eigenvalues not converged
+     ethr =  2.73E-06,  avg # of iterations = 12.8
+
+     total cpu time spent up to now is      165.7 secs
+
+     total energy              =   -3210.74516465 Ry
+     estimated scf accuracy    <       0.00930949 Ry
+
+     total magnetization       =     0.01 Bohr mag/cell
+     absolute magnetization    =    17.84 Bohr mag/cell
+
+     iteration # 10     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     c_bands:  1 eigenvalues not converged
+     ethr =  2.73E-06,  avg # of iterations =  3.1
+
+     total cpu time spent up to now is      179.4 secs
+
+     total energy              =   -3210.74412444 Ry
+     estimated scf accuracy    <       0.01193056 Ry
+
+     total magnetization       =     0.01 Bohr mag/cell
+     absolute magnetization    =    17.78 Bohr mag/cell
+
+     iteration # 11     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  2.73E-06,  avg # of iterations =  3.5
+
+     total cpu time spent up to now is      193.4 secs
+
+     total energy              =   -3210.74385852 Ry
+     estimated scf accuracy    <       0.00416315 Ry
+
+     total magnetization       =     0.01 Bohr mag/cell
+     absolute magnetization    =    17.49 Bohr mag/cell
+
+     iteration # 12     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  2.26E-06,  avg # of iterations =  2.8
+
+     total cpu time spent up to now is      206.7 secs
+
+     total energy              =   -3210.74254986 Ry
+     estimated scf accuracy    <       0.00201824 Ry
+
+     total magnetization       =     0.01 Bohr mag/cell
+     absolute magnetization    =    17.35 Bohr mag/cell
+
+     iteration # 13     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     c_bands:  1 eigenvalues not converged
+     ethr =  1.10E-06,  avg # of iterations =  9.4
+
+     total cpu time spent up to now is      231.1 secs
+
+     total energy              =   -3210.74458348 Ry
+     estimated scf accuracy    <       0.00317933 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    17.02 Bohr mag/cell
+
+     iteration # 14     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.10E-06,  avg # of iterations =  8.5
+
+     total cpu time spent up to now is      254.8 secs
+
+     total energy              =   -3210.74571089 Ry
+     estimated scf accuracy    <       0.01556908 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.58 Bohr mag/cell
+
+     iteration # 15     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.10E-06,  avg # of iterations =  2.0
+
+     total cpu time spent up to now is      267.3 secs
+
+     total energy              =   -3210.74458360 Ry
+     estimated scf accuracy    <       0.00647187 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.65 Bohr mag/cell
+
+     iteration # 16     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.10E-06,  avg # of iterations =  5.6
+
+     total cpu time spent up to now is      283.6 secs
+
+     total energy              =   -3210.74494931 Ry
+     estimated scf accuracy    <       0.00056404 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.75 Bohr mag/cell
+
+     iteration # 17     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  3.07E-07,  avg # of iterations =  5.0
+
+     total cpu time spent up to now is      299.4 secs
+
+     total energy              =   -3210.74499146 Ry
+     estimated scf accuracy    <       0.00016917 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.73 Bohr mag/cell
+
+     iteration # 18     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  9.19E-08,  avg # of iterations =  4.1
+
+     total cpu time spent up to now is      313.5 secs
+
+     total energy              =   -3210.74495510 Ry
+     estimated scf accuracy    <       0.00008335 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.75 Bohr mag/cell
+
+     iteration # 19     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  4.53E-08,  avg # of iterations =  6.0
+
+     total cpu time spent up to now is      330.9 secs
+
+     total energy              =   -3210.74499798 Ry
+     estimated scf accuracy    <       0.00003459 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.73 Bohr mag/cell
+
+     iteration # 20     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.88E-08,  avg # of iterations =  2.8
+
+     total cpu time spent up to now is      344.6 secs
+
+     total energy              =   -3210.74500124 Ry
+     estimated scf accuracy    <       0.00000584 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration # 21     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  3.18E-09,  avg # of iterations =  6.6
+
+     total cpu time spent up to now is      362.2 secs
+
+     total energy              =   -3210.74500093 Ry
+     estimated scf accuracy    <       0.00000391 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.72 Bohr mag/cell
+
+     iteration # 22     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  2.13E-09,  avg # of iterations =  5.4
+
+     total cpu time spent up to now is      379.1 secs
+
+     total energy              =   -3210.74500219 Ry
+     estimated scf accuracy    <       0.00000125 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.72 Bohr mag/cell
+
+     iteration # 23     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  6.78E-10,  avg # of iterations =  5.9
+
+     total cpu time spent up to now is      397.1 secs
+
+     total energy              =   -3210.74500251 Ry
+     estimated scf accuracy    <       0.00000643 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.72 Bohr mag/cell
+
+     iteration # 24     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  6.78E-10,  avg # of iterations =  2.0
+
+     total cpu time spent up to now is      409.8 secs
+
+     total energy              =   -3210.74500187 Ry
+     estimated scf accuracy    <       0.00000312 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.72 Bohr mag/cell
+
+     iteration # 25     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  6.78E-10,  avg # of iterations =  5.8
+
+     total cpu time spent up to now is      426.7 secs
+
+     total energy              =   -3210.74500253 Ry
+     estimated scf accuracy    <       0.00000026 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.72 Bohr mag/cell
+
+     iteration # 26     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.40E-10,  avg # of iterations =  2.9
+
+     total cpu time spent up to now is      440.3 secs
+
+     total energy              =   -3210.74500254 Ry
+     estimated scf accuracy    <       0.00000007 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.72 Bohr mag/cell
+
+     iteration # 27     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  3.91E-11,  avg # of iterations =  5.4
+
+     total cpu time spent up to now is      459.3 secs
+
+     total energy              =   -3210.74500258 Ry
+     estimated scf accuracy    <       0.00000002 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.72 Bohr mag/cell
+
+     iteration # 28     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.22E-11,  avg # of iterations =  3.1
+ 
+     Magnetic moment per site  (integrated on atomic sphere of radius R)
+     atom   1 (R=0.146)  charge= 11.0305  magn=  1.6203
+     atom   2 (R=0.146)  charge= 11.0305  magn=  1.6203
+     atom   3 (R=0.146)  charge= 11.0305  magn=  1.6203
+     atom   4 (R=0.146)  charge= 11.0305  magn=  1.6203
+     atom   5 (R=0.192)  charge= 11.4677  magn= -0.0244
+     atom   6 (R=0.192)  charge= 11.4677  magn= -0.0244
+     atom   7 (R=0.146)  charge=  4.4023  magn= -0.0000
+     atom   8 (R=0.146)  charge=  4.4023  magn= -0.0000
+     atom   9 (R=0.146)  charge= 11.0305  magn= -1.6201
+     atom  10 (R=0.146)  charge= 11.0305  magn= -1.6201
+     atom  11 (R=0.146)  charge= 11.0305  magn= -1.6201
+     atom  12 (R=0.146)  charge= 11.0305  magn= -1.6201
+     atom  13 (R=0.192)  charge= 11.4677  magn=  0.0244
+     atom  14 (R=0.192)  charge= 11.4677  magn=  0.0244
+     atom  15 (R=0.146)  charge=  4.4023  magn= -0.0000
+     atom  16 (R=0.146)  charge=  4.4023  magn= -0.0000
+
+     total cpu time spent up to now is      474.7 secs
+
+     End of self-consistent calculation
+
+     Number of k-points >= 100: set verbosity='high' to print the bands.
+
+     the Fermi energy is    16.0805 ev
+
+!    total energy              =   -3210.74500259 Ry
+     total all-electron energy =    -32804.860267 Ry
+     estimated scf accuracy    <          7.8E-09 Ry
+     smearing contrib. (-TS)   =       0.00066540 Ry
+     internal energy E=F+TS    =   -3210.74566799 Ry
+
+     The total energy is F=E-TS. E is the sum of the following terms:
+     one-electron contribution =    -851.16197475 Ry
+     hartree contribution      =     566.72123346 Ry
+     xc contribution           =    -355.14832060 Ry
+     ewald contribution        =   -1500.31605153 Ry
+     one-center paw contrib.   =   -1070.84055457 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.72 Bohr mag/cell
+
+     convergence has been achieved in  28 iterations
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00010515   -0.00006071   -0.00056393
+     atom    2 type  1   force =     0.00010515    0.00006071   -0.00056393
+     atom    3 type  1   force =     0.00010515    0.00006071    0.00056393
+     atom    4 type  1   force =    -0.00010515   -0.00006071    0.00056393
+     atom    5 type  2   force =     0.00000856    0.00000494    0.00000000
+     atom    6 type  2   force =    -0.00000856   -0.00000494    0.00000000
+     atom    7 type  3   force =    -0.00000292   -0.00000168   -0.00000243
+     atom    8 type  3   force =    -0.00000292   -0.00000168    0.00000243
+     atom    9 type  4   force =    -0.00010760   -0.00006212   -0.00056641
+     atom   10 type  4   force =     0.00010760    0.00006212   -0.00056641
+     atom   11 type  4   force =     0.00010760    0.00006212    0.00056641
+     atom   12 type  4   force =    -0.00010760   -0.00006212    0.00056641
+     atom   13 type  2   force =    -0.00021555   -0.00012445    0.00000000
+     atom   14 type  2   force =     0.00021555    0.00012445    0.00000000
+     atom   15 type  3   force =     0.00000292    0.00000168    0.00000243
+     atom   16 type  3   force =     0.00000292    0.00000168   -0.00000243
+
+     Total force =     0.001673     Total SCF correction =     0.000259
+     SCF correction compared to forces is large: reduce conv_thr to get better values
+
+
+     Computing stress (Cartesian axis) and pressure
+
+          total   stress  (Ry/bohr**3)                   (kbar)     P=       -9.23
+  -0.00004686  -0.00000839   0.00000000           -6.89       -1.23        0.00
+  -0.00000839  -0.00003717   0.00000000           -1.23       -5.47        0.00
+   0.00000000   0.00000000  -0.00010424            0.00        0.00      -15.33
+
+
+     BFGS Geometry Optimization
+     Energy error            =      2.8E-06 Ry
+     Gradient error          =      5.7E-04 Ry/Bohr
+
+     number of scf cycles    =   1
+     number of bfgs steps    =   0
+
+     energy             new  =   -3210.7450025858 Ry
+
+     new trust radius        =       0.0005798791 bohr
+     new conv_thr            =       0.0000000100 Ry
+
+
+ATOMIC_POSITIONS (crystal)
+Cr1              0.1532061895        0.6532061895        0.0885609685
+Cr1              0.3467938105        0.3467938105        0.5885609685
+Cr1              0.3467938105        0.3467938105        0.9114390315
+Cr1              0.1532061895        0.6532061895        0.4114390315
+Ga               0.1785883234        0.6785883234        0.7500000000
+Ga               0.3214116766        0.3214116766        0.2500000000
+N                0.9999992807        0.9999992807        0.9999997805
+N                0.9999992807        0.9999992807        0.5000002195
+Cr2              0.6532057691        0.6532057691        0.0885612169
+Cr2              0.8467942309        0.3467942309        0.5885612169
+Cr2              0.8467942309        0.3467942309        0.9114387831
+Cr2              0.6532057691        0.6532057691        0.4114387831
+Ga               0.6785573243        0.6785573243        0.7500000000
+Ga               0.8214426757        0.3214426757        0.2500000000
+N                0.5000007193        0.0000007193        0.0000002195
+N                0.5000007193        0.0000007193        0.4999997805
+
+
+
+     Writing config-only to output data dir ./tmp/Cr2GaN_ezz_p05.save/ :
+     XML data file
+     NEW-OLD atomic charge density approx. for the potential
+
+     Check: negative core charge=   -0.000002
+     Generating pointlists ...
+
+     total cpu time spent up to now is      485.1 secs
+
+     Self-consistent Calculation
+
+     iteration #  1     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.00E-06,  avg # of iterations =  2.0
+
+     Threshold (ethr) on eigenvalues was too large:
+     Diagonalizing with lowered threshold
+
+     Davidson diagonalization with overlap
+     ethr =  9.01E-10,  avg # of iterations =  8.9
+
+     total cpu time spent up to now is      523.8 secs
+
+     total energy              =   -3210.74500321 Ry
+     estimated scf accuracy    <       0.00000223 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.72 Bohr mag/cell
+
+     iteration #  2     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.21E-09,  avg # of iterations =  1.0
+
+     total cpu time spent up to now is      534.7 secs
+
+     total energy              =   -3210.74500439 Ry
+     estimated scf accuracy    <       0.00000145 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.72 Bohr mag/cell
+
+     iteration #  3     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  7.86E-10,  avg # of iterations =  2.0
+
+     total cpu time spent up to now is      547.5 secs
+
+     total energy              =   -3210.74500463 Ry
+     estimated scf accuracy    <       0.00000021 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.72 Bohr mag/cell
+
+     iteration #  4     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.12E-10,  avg # of iterations =  3.4
+
+     total cpu time spent up to now is      561.9 secs
+
+     total energy              =   -3210.74500468 Ry
+     estimated scf accuracy    <       0.00000015 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.72 Bohr mag/cell
+
+     iteration #  5     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  8.13E-11,  avg # of iterations =  4.0
+
+     total cpu time spent up to now is      578.1 secs
+
+     total energy              =   -3210.74500477 Ry
+     estimated scf accuracy    <       0.00000006 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  6     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  3.52E-11,  avg # of iterations =  5.7
+
+     total cpu time spent up to now is      593.9 secs
+
+     total energy              =   -3210.74500479 Ry
+     estimated scf accuracy    <       0.00000005 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  7     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  2.52E-11,  avg # of iterations =  5.2
+ 
+     Magnetic moment per site  (integrated on atomic sphere of radius R)
+     atom   1 (R=0.146)  charge= 11.0305  magn=  1.6198
+     atom   2 (R=0.146)  charge= 11.0305  magn=  1.6198
+     atom   3 (R=0.146)  charge= 11.0305  magn=  1.6198
+     atom   4 (R=0.146)  charge= 11.0305  magn=  1.6198
+     atom   5 (R=0.192)  charge= 11.4675  magn= -0.0244
+     atom   6 (R=0.192)  charge= 11.4675  magn= -0.0244
+     atom   7 (R=0.146)  charge=  4.4026  magn= -0.0000
+     atom   8 (R=0.146)  charge=  4.4026  magn= -0.0000
+     atom   9 (R=0.146)  charge= 11.0305  magn= -1.6198
+     atom  10 (R=0.146)  charge= 11.0305  magn= -1.6198
+     atom  11 (R=0.146)  charge= 11.0305  magn= -1.6198
+     atom  12 (R=0.146)  charge= 11.0305  magn= -1.6198
+     atom  13 (R=0.192)  charge= 11.4675  magn=  0.0244
+     atom  14 (R=0.192)  charge= 11.4675  magn=  0.0244
+     atom  15 (R=0.146)  charge=  4.4026  magn= -0.0000
+     atom  16 (R=0.146)  charge=  4.4026  magn= -0.0000
+
+     total cpu time spent up to now is      611.8 secs
+
+     End of self-consistent calculation
+
+     Number of k-points >= 100: set verbosity='high' to print the bands.
+
+     the Fermi energy is    16.0807 ev
+
+!    total energy              =   -3210.74500482 Ry
+     total all-electron energy =    -32804.860269 Ry
+     estimated scf accuracy    <          7.6E-09 Ry
+     smearing contrib. (-TS)   =       0.00067294 Ry
+     internal energy E=F+TS    =   -3210.74567775 Ry
+
+     The total energy is F=E-TS. E is the sum of the following terms:
+     one-electron contribution =    -851.29374005 Ry
+     hartree contribution      =     566.78650654 Ry
+     xc contribution           =    -355.14895994 Ry
+     ewald contribution        =   -1500.24945576 Ry
+     one-center paw contrib.   =   -1070.84002854 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     convergence has been achieved in   7 iterations
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00008557   -0.00004941   -0.00031226
+     atom    2 type  1   force =     0.00008557    0.00004941   -0.00031226
+     atom    3 type  1   force =     0.00008557    0.00004941    0.00031226
+     atom    4 type  1   force =    -0.00008557   -0.00004941    0.00031226
+     atom    5 type  2   force =    -0.00012588   -0.00007268    0.00000000
+     atom    6 type  2   force =     0.00012588    0.00007268    0.00000000
+     atom    7 type  3   force =    -0.00000202   -0.00000117   -0.00000271
+     atom    8 type  3   force =    -0.00000202   -0.00000117    0.00000271
+     atom    9 type  4   force =    -0.00008640   -0.00004988   -0.00030211
+     atom   10 type  4   force =     0.00008640    0.00004988   -0.00030211
+     atom   11 type  4   force =     0.00008640    0.00004988    0.00030211
+     atom   12 type  4   force =    -0.00008640   -0.00004988    0.00030211
+     atom   13 type  2   force =     0.00007048    0.00004069    0.00000000
+     atom   14 type  2   force =    -0.00007048   -0.00004069    0.00000000
+     atom   15 type  3   force =     0.00000202    0.00000117    0.00000271
+     atom   16 type  3   force =     0.00000202    0.00000117   -0.00000271
+
+     Total force =     0.000943     Total SCF correction =     0.000343
+     SCF correction compared to forces is large: reduce conv_thr to get better values
+
+
+     Computing stress (Cartesian axis) and pressure
+
+          total   stress  (Ry/bohr**3)                   (kbar)     P=       -8.98
+  -0.00004510  -0.00000848   0.00000000           -6.63       -1.25        0.00
+  -0.00000848  -0.00003531   0.00000000           -1.25       -5.19        0.00
+  -0.00000000  -0.00000000  -0.00010273           -0.00       -0.00      -15.11
+
+     Energy error            =      2.2E-06 Ry
+     Gradient error          =      3.1E-04 Ry/Bohr
+
+     number of scf cycles    =   2
+     number of bfgs steps    =   1
+
+     energy             old  =   -3210.7450025858 Ry
+     energy             new  =   -3210.7450048171 Ry
+
+     CASE: energy            _new < energy            _old
+
+     new trust radius        =       0.0006378670 bohr
+     new conv_thr            =            1.0E-10 Ry
+
+
+ATOMIC_POSITIONS (crystal)
+Cr1              0.1531860961        0.6531860961        0.0885359295
+Cr1              0.3468139039        0.3468139039        0.5885359295
+Cr1              0.3468139039        0.3468139039        0.9114640705
+Cr1              0.1531860961        0.6531860961        0.4114640705
+Ga               0.1785624041        0.6785624041        0.7500000000
+Ga               0.3214375959        0.3214375959        0.2500000000
+N                0.9999987971        0.9999987971        0.9999995808
+N                0.9999987971        0.9999987971        0.5000004192
+Cr2              0.6531854501        0.6531854501        0.0885368418
+Cr2              0.8468145499        0.3468145499        0.5885368418
+Cr2              0.8468145499        0.3468145499        0.9114631582
+Cr2              0.6531854501        0.6531854501        0.4114631582
+Ga               0.6785671388        0.6785671388        0.7500000000
+Ga               0.8214328612        0.3214328612        0.2500000000
+N                0.5000012029        0.0000012029        0.0000004192
+N                0.5000012029        0.0000012029        0.4999995808
+
+
+
+     Writing config-only to output data dir ./tmp/Cr2GaN_ezz_p05.save/ :
+     XML data file
+     NEW-OLD atomic charge density approx. for the potential
+
+     Check: negative core charge=   -0.000002
+     Generating pointlists ...
+
+     total cpu time spent up to now is      622.3 secs
+
+     Self-consistent Calculation
+
+     iteration #  1     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.00E-06,  avg # of iterations =  2.0
+
+     Threshold (ethr) on eigenvalues was too large:
+     Diagonalizing with lowered threshold
+
+     Davidson diagonalization with overlap
+     ethr =  9.60E-10,  avg # of iterations =  8.9
+
+     total cpu time spent up to now is      661.6 secs
+
+     total energy              =   -3210.74500407 Ry
+     estimated scf accuracy    <       0.00000203 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  2     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.10E-09,  avg # of iterations =  1.0
+
+     total cpu time spent up to now is      672.8 secs
+
+     total energy              =   -3210.74500555 Ry
+     estimated scf accuracy    <       0.00000127 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  3     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  6.89E-10,  avg # of iterations =  2.0
+
+     total cpu time spent up to now is      685.5 secs
+
+     total energy              =   -3210.74500583 Ry
+     estimated scf accuracy    <       0.00000019 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  4     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.03E-10,  avg # of iterations =  5.0
+
+     total cpu time spent up to now is      701.8 secs
+
+     total energy              =   -3210.74500591 Ry
+     estimated scf accuracy    <       0.00000014 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  5     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  7.64E-11,  avg # of iterations =  2.5
+
+     total cpu time spent up to now is      716.4 secs
+
+     total energy              =   -3210.74500599 Ry
+     estimated scf accuracy    <       0.00000007 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  6     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  3.98E-11,  avg # of iterations =  3.6
+
+     total cpu time spent up to now is      730.7 secs
+
+     total energy              =   -3210.74500604 Ry
+     estimated scf accuracy    <       0.00000006 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  7     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  3.04E-11,  avg # of iterations =  5.3
+
+     total cpu time spent up to now is      749.1 secs
+
+     total energy              =   -3210.74500605 Ry
+     estimated scf accuracy    <       0.00000004 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  8     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  2.10E-11,  avg # of iterations =  2.1
+
+     total cpu time spent up to now is      762.4 secs
+
+     total energy              =   -3210.74500606 Ry
+     estimated scf accuracy    <          3.4E-09 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  9     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.83E-12,  avg # of iterations =  9.0
+
+     total cpu time spent up to now is      789.4 secs
+
+     total energy              =   -3210.74500607 Ry
+     estimated scf accuracy    <          3.2E-09 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration # 10     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.76E-12,  avg # of iterations =  5.0
+
+     total cpu time spent up to now is      804.8 secs
+
+     total energy              =   -3210.74500607 Ry
+     estimated scf accuracy    <          5.4E-09 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration # 11     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.76E-12,  avg # of iterations =  2.0
+
+     total cpu time spent up to now is      817.5 secs
+
+     total energy              =   -3210.74500607 Ry
+     estimated scf accuracy    <          2.2E-09 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration # 12     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.19E-12,  avg # of iterations =  4.8
+
+     total cpu time spent up to now is      834.0 secs
+
+     total energy              =   -3210.74500607 Ry
+     estimated scf accuracy    <          3.7E-10 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration # 13     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  2.03E-13,  avg # of iterations =  6.4
+
+     total cpu time spent up to now is      852.2 secs
+
+     total energy              =   -3210.74500607 Ry
+     estimated scf accuracy    <          2.0E-10 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration # 14     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.11E-13,  avg # of iterations =  2.2
+
+     total cpu time spent up to now is      865.1 secs
+
+     total energy              =   -3210.74500607 Ry
+     estimated scf accuracy    <          1.6E-10 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration # 15     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.00E-13,  avg # of iterations =  5.2
+ 
+     Magnetic moment per site  (integrated on atomic sphere of radius R)
+     atom   1 (R=0.146)  charge= 11.0306  magn=  1.6193
+     atom   2 (R=0.146)  charge= 11.0306  magn=  1.6193
+     atom   3 (R=0.146)  charge= 11.0306  magn=  1.6193
+     atom   4 (R=0.146)  charge= 11.0306  magn=  1.6193
+     atom   5 (R=0.192)  charge= 11.4673  magn= -0.0243
+     atom   6 (R=0.192)  charge= 11.4673  magn= -0.0243
+     atom   7 (R=0.146)  charge=  4.4029  magn= -0.0000
+     atom   8 (R=0.146)  charge=  4.4029  magn= -0.0000
+     atom   9 (R=0.146)  charge= 11.0306  magn= -1.6192
+     atom  10 (R=0.146)  charge= 11.0306  magn= -1.6192
+     atom  11 (R=0.146)  charge= 11.0306  magn= -1.6192
+     atom  12 (R=0.146)  charge= 11.0306  magn= -1.6192
+     atom  13 (R=0.192)  charge= 11.4673  magn=  0.0243
+     atom  14 (R=0.192)  charge= 11.4673  magn=  0.0243
+     atom  15 (R=0.146)  charge=  4.4029  magn= -0.0000
+     atom  16 (R=0.146)  charge=  4.4029  magn= -0.0000
+
+     total cpu time spent up to now is      881.6 secs
+
+     End of self-consistent calculation
+
+     Number of k-points >= 100: set verbosity='high' to print the bands.
+
+     the Fermi energy is    16.0809 ev
+
+!    total energy              =   -3210.74500607 Ry
+     total all-electron energy =    -32804.860270 Ry
+     estimated scf accuracy    <          6.9E-11 Ry
+     smearing contrib. (-TS)   =       0.00068057 Ry
+     internal energy E=F+TS    =   -3210.74568665 Ry
+
+     The total energy is F=E-TS. E is the sum of the following terms:
+     one-electron contribution =    -851.43396652 Ry
+     hartree contribution      =     566.85559499 Ry
+     xc contribution           =    -355.14951192 Ry
+     ewald contribution        =   -1500.17822707 Ry
+     one-center paw contrib.   =   -1070.83957612 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     convergence has been achieved in  15 iterations
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00007151   -0.00004129   -0.00009642
+     atom    2 type  1   force =     0.00007151    0.00004129   -0.00009642
+     atom    3 type  1   force =     0.00007151    0.00004129    0.00009642
+     atom    4 type  1   force =    -0.00007151   -0.00004129    0.00009642
+     atom    5 type  2   force =    -0.00005623   -0.00003247    0.00000000
+     atom    6 type  2   force =     0.00005623    0.00003247    0.00000000
+     atom    7 type  3   force =     0.00000154    0.00000089    0.00000184
+     atom    8 type  3   force =     0.00000154    0.00000089   -0.00000184
+     atom    9 type  4   force =    -0.00006872   -0.00003968   -0.00010411
+     atom   10 type  4   force =     0.00006872    0.00003968   -0.00010411
+     atom   11 type  4   force =     0.00006872    0.00003968    0.00010411
+     atom   12 type  4   force =    -0.00006872   -0.00003968    0.00010411
+     atom   13 type  2   force =    -0.00010320   -0.00005958    0.00000000
+     atom   14 type  2   force =     0.00010320    0.00005958    0.00000000
+     atom   15 type  3   force =    -0.00000154   -0.00000089   -0.00000184
+     atom   16 type  3   force =    -0.00000154   -0.00000089    0.00000184
+
+     Total force =     0.000412     Total SCF correction =     0.000044
+     SCF correction compared to forces is large: reduce conv_thr to get better values
+
+
+     Computing stress (Cartesian axis) and pressure
+
+          total   stress  (Ry/bohr**3)                   (kbar)     P=       -8.86
+  -0.00004417  -0.00000859   0.00000000           -6.50       -1.26        0.00
+  -0.00000859  -0.00003425   0.00000000           -1.26       -5.04        0.00
+   0.00000000   0.00000000  -0.00010218            0.00        0.00      -15.03
+
+     Energy error            =      1.3E-06 Ry
+     Gradient error          =      1.0E-04 Ry/Bohr
+
+     number of scf cycles    =   3
+     number of bfgs steps    =   2
+
+     energy             old  =   -3210.7450048171 Ry
+     energy             new  =   -3210.7450060717 Ry
+
+     CASE: energy            _new < energy            _old
+
+     new trust radius        =       0.0004209621 bohr
+     new conv_thr            =            1.0E-10 Ry
+
+
+ATOMIC_POSITIONS (crystal)
+Cr1              0.1531648234        0.6531648234        0.0885207864
+Cr1              0.3468351766        0.3468351766        0.5885207864
+Cr1              0.3468351766        0.3468351766        0.9114792136
+Cr1              0.1531648234        0.6531648234        0.4114792136
+Ga               0.1785421730        0.6785421730        0.7500000000
+Ga               0.3214578270        0.3214578270        0.2500000000
+N                0.9999989276        0.9999989276        0.9999996268
+N                0.9999989276        0.9999989276        0.5000003732
+Cr2              0.6531646448        0.6531646448        0.0885214424
+Cr2              0.8468353552        0.3468353552        0.5885214424
+Cr2              0.8468353552        0.3468353552        0.9114785576
+Cr2              0.6531646448        0.6531646448        0.4114785576
+Ga               0.6785501016        0.6785501016        0.7500000000
+Ga               0.8214498984        0.3214498984        0.2500000000
+N                0.5000010724        0.0000010724        0.0000003732
+N                0.5000010724        0.0000010724        0.4999996268
+
+
+
+     Writing config-only to output data dir ./tmp/Cr2GaN_ezz_p05.save/ :
+     XML data file
+     NEW-OLD atomic charge density approx. for the potential
+
+     Check: negative core charge=   -0.000002
+     Generating pointlists ...
+
+     total cpu time spent up to now is      892.0 secs
+
+     Self-consistent Calculation
+
+     iteration #  1     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.00E-06,  avg # of iterations =  2.0
+
+     Threshold (ethr) on eigenvalues was too large:
+     Diagonalizing with lowered threshold
+
+     Davidson diagonalization with overlap
+     ethr =  6.53E-10,  avg # of iterations =  8.1
+
+     total cpu time spent up to now is      929.3 secs
+
+     total energy              =   -3210.74500547 Ry
+     estimated scf accuracy    <       0.00000123 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  2     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  6.69E-10,  avg # of iterations =  1.0
+
+     total cpu time spent up to now is      940.3 secs
+
+     total energy              =   -3210.74500602 Ry
+     estimated scf accuracy    <       0.00000074 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  3     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  4.05E-10,  avg # of iterations =  2.0
+
+     total cpu time spent up to now is      952.8 secs
+
+     total energy              =   -3210.74500614 Ry
+     estimated scf accuracy    <       0.00000010 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  4     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  5.40E-11,  avg # of iterations =  4.0
+
+     total cpu time spent up to now is      967.9 secs
+
+     total energy              =   -3210.74500621 Ry
+     estimated scf accuracy    <       0.00000006 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  5     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  3.34E-11,  avg # of iterations =  5.2
+
+     total cpu time spent up to now is      985.2 secs
+
+     total energy              =   -3210.74500628 Ry
+     estimated scf accuracy    <       0.00000002 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  6     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.22E-11,  avg # of iterations =  5.5
+
+     total cpu time spent up to now is     1003.9 secs
+
+     total energy              =   -3210.74500631 Ry
+     estimated scf accuracy    <          6.2E-09 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  7     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  3.36E-12,  avg # of iterations =  5.6
+
+     total cpu time spent up to now is     1023.6 secs
+
+     total energy              =   -3210.74500631 Ry
+     estimated scf accuracy    <          2.1E-09 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  8     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.16E-12,  avg # of iterations =  4.4
+
+     total cpu time spent up to now is     1040.2 secs
+
+     total energy              =   -3210.74500631 Ry
+     estimated scf accuracy    <          9.6E-10 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration #  9     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  5.20E-13,  avg # of iterations =  5.5
+
+     total cpu time spent up to now is     1058.8 secs
+
+     total energy              =   -3210.74500631 Ry
+     estimated scf accuracy    <          3.5E-10 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration # 10     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.91E-13,  avg # of iterations =  6.6
+
+     total cpu time spent up to now is     1080.2 secs
+
+     total energy              =   -3210.74500631 Ry
+     estimated scf accuracy    <          1.6E-09 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     iteration # 11     ecut=    70.00 Ry     beta= 0.20
+     Davidson diagonalization with overlap
+     ethr =  1.91E-13,  avg # of iterations =  4.9
+ 
+     Magnetic moment per site  (integrated on atomic sphere of radius R)
+     atom   1 (R=0.146)  charge= 11.0307  magn=  1.6190
+     atom   2 (R=0.146)  charge= 11.0307  magn=  1.6190
+     atom   3 (R=0.146)  charge= 11.0307  magn=  1.6190
+     atom   4 (R=0.146)  charge= 11.0307  magn=  1.6190
+     atom   5 (R=0.192)  charge= 11.4672  magn= -0.0243
+     atom   6 (R=0.192)  charge= 11.4672  magn= -0.0243
+     atom   7 (R=0.146)  charge=  4.4031  magn= -0.0000
+     atom   8 (R=0.146)  charge=  4.4031  magn= -0.0000
+     atom   9 (R=0.146)  charge= 11.0307  magn= -1.6189
+     atom  10 (R=0.146)  charge= 11.0307  magn= -1.6189
+     atom  11 (R=0.146)  charge= 11.0307  magn= -1.6189
+     atom  12 (R=0.146)  charge= 11.0307  magn= -1.6189
+     atom  13 (R=0.192)  charge= 11.4672  magn=  0.0243
+     atom  14 (R=0.192)  charge= 11.4672  magn=  0.0243
+     atom  15 (R=0.146)  charge=  4.4031  magn= -0.0000
+     atom  16 (R=0.146)  charge=  4.4031  magn= -0.0000
+
+     total cpu time spent up to now is     1095.5 secs
+
+     End of self-consistent calculation
+
+     Number of k-points >= 100: set verbosity='high' to print the bands.
+
+     the Fermi energy is    16.0811 ev
+
+!    total energy              =   -3210.74500631 Ry
+     total all-electron energy =    -32804.860271 Ry
+     estimated scf accuracy    <          4.3E-11 Ry
+     smearing contrib. (-TS)   =       0.00068423 Ry
+     internal energy E=F+TS    =   -3210.74569055 Ry
+
+     The total energy is F=E-TS. E is the sum of the following terms:
+     one-electron contribution =    -851.52151654 Ry
+     hartree contribution      =     566.89867604 Ry
+     xc contribution           =    -355.14984632 Ry
+     ewald contribution        =   -1500.13374006 Ry
+     one-center paw contrib.   =   -1070.83926366 Ry
+
+     total magnetization       =     0.00 Bohr mag/cell
+     absolute magnetization    =    16.71 Bohr mag/cell
+
+     convergence has been achieved in  11 iterations
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =    -0.00004546   -0.00002625    0.00005130
+     atom    2 type  1   force =     0.00004546    0.00002625    0.00005130
+     atom    3 type  1   force =     0.00004546    0.00002625   -0.00005130
+     atom    4 type  1   force =    -0.00004546   -0.00002625   -0.00005130
+     atom    5 type  2   force =    -0.00007105   -0.00004102    0.00000000
+     atom    6 type  2   force =     0.00007105    0.00004102    0.00000000
+     atom    7 type  3   force =     0.00000196    0.00000113    0.00000195
+     atom    8 type  3   force =     0.00000196    0.00000113   -0.00000195
+     atom    9 type  4   force =    -0.00004381   -0.00002529    0.00004460
+     atom   10 type  4   force =     0.00004381    0.00002529    0.00004460
+     atom   11 type  4   force =     0.00004381    0.00002529   -0.00004460
+     atom   12 type  4   force =    -0.00004381   -0.00002529   -0.00004460
+     atom   13 type  2   force =    -0.00008775   -0.00005066    0.00000000
+     atom   14 type  2   force =     0.00008775    0.00005066    0.00000000
+     atom   15 type  3   force =    -0.00000196   -0.00000113   -0.00000195
+     atom   16 type  3   force =    -0.00000196   -0.00000113    0.00000195
+
+     Total force =     0.000272     Total SCF correction =     0.000008
+
+
+     Computing stress (Cartesian axis) and pressure
+
+          total   stress  (Ry/bohr**3)                   (kbar)     P=       -8.78
+  -0.00004360  -0.00000864   0.00000000           -6.41       -1.27        0.00
+  -0.00000864  -0.00003362   0.00000000           -1.27       -4.95        0.00
+   0.00000000   0.00000000  -0.00010181            0.00        0.00      -14.98
+
+     Energy error            =      2.4E-07 Ry
+     Gradient error          =      8.8E-05 Ry/Bohr
+
+     bfgs converged in   4 scf cycles and   3 bfgs steps
+     (criteria: energy <  1.0E-05 Ry, force <  1.0E-04 Ry/Bohr)
+
+     End of BFGS Geometry Optimization
+
+     Final energy             =   -3210.7450063123 Ry
+
+     File ./tmp/Cr2GaN_ezz_p05.bfgs deleted, as requested
+Begin final coordinates
+
+ATOMIC_POSITIONS (crystal)
+Cr1              0.1531648234        0.6531648234        0.0885207864
+Cr1              0.3468351766        0.3468351766        0.5885207864
+Cr1              0.3468351766        0.3468351766        0.9114792136
+Cr1              0.1531648234        0.6531648234        0.4114792136
+Ga               0.1785421730        0.6785421730        0.7500000000
+Ga               0.3214578270        0.3214578270        0.2500000000
+N                0.9999989276        0.9999989276        0.9999996268
+N                0.9999989276        0.9999989276        0.5000003732
+Cr2              0.6531646448        0.6531646448        0.0885214424
+Cr2              0.8468353552        0.3468353552        0.5885214424
+Cr2              0.8468353552        0.3468353552        0.9114785576
+Cr2              0.6531646448        0.6531646448        0.4114785576
+Ga               0.6785501016        0.6785501016        0.7500000000
+Ga               0.8214498984        0.3214498984        0.2500000000
+N                0.5000010724        0.0000010724        0.0000003732
+N                0.5000010724        0.0000010724        0.4999996268
+End final coordinates
+
+
+
+     Writing all to output data dir ./tmp/Cr2GaN_ezz_p05.save/ :
+     XML data file, charge density, pseudopotentials, collected wavefunctions
+ 
+     init_run     :      5.48s CPU      5.66s WALL (       1 calls)
+     electrons    :   1047.06s CPU   1058.31s WALL (       4 calls)
+     update_pot   :      1.73s CPU      1.79s WALL (       3 calls)
+     forces       :      8.15s CPU      8.28s WALL (       4 calls)
+     stress       :     26.31s CPU     26.58s WALL (       4 calls)
+
+     Called by init_run:
+     wfcinit      :      4.24s CPU      4.32s WALL (       1 calls)
+     potinit      :      0.59s CPU      0.64s WALL (       1 calls)
+     hinit0       :      0.41s CPU      0.43s WALL (       1 calls)
+
+     Called by electrons:
+     c_bands      :    887.92s CPU    894.13s WALL (      64 calls)
+     sum_band     :    112.54s CPU    115.05s WALL (      64 calls)
+     v_of_rho     :     10.64s CPU     11.36s WALL (      65 calls)
+     newd         :      9.35s CPU     10.50s WALL (      65 calls)
+     PAW_pot      :     26.73s CPU     27.08s WALL (      68 calls)
+     mix_rho      :      2.90s CPU      3.21s WALL (      64 calls)
+
+     Called by c_bands:
+     init_us_2    :     19.05s CPU     19.15s WALL (    3500 calls)
+     cegterg      :    752.52s CPU    757.92s WALL (    1600 calls)
+
+     Called by *egterg:
+     cdiaghg      :     99.19s CPU     99.53s WALL (    8726 calls)
+     h_psi        :    388.00s CPU    391.52s WALL (    8901 calls)
+     s_psi        :     55.35s CPU     55.57s WALL (    8901 calls)
+     g_psi        :      2.97s CPU      2.99s WALL (    7276 calls)
+
+     Called by h_psi:
+     h_psi:calbec :     52.01s CPU     52.25s WALL (    8901 calls)
+     vloc_psi     :    275.58s CPU    278.45s WALL (    8901 calls)
+                                        0.00s GPU  (    8901 calls)
+     add_vuspsi   :     55.88s CPU     56.11s WALL (    8901 calls)
+
+     General routines
+     calbec       :     89.69s CPU     90.09s WALL (   12276 calls)
+     fft          :      3.77s CPU      4.19s WALL (    1786 calls)
+     ffts         :      0.79s CPU      0.87s WALL (    1581 calls)
+     fftw         :    268.10s CPU    270.74s WALL ( 1119906 calls)
+     interpolate  :      0.42s CPU      0.47s WALL (     130 calls)
+ 
+     Parallel routines
+ 
+     PWSCF        :  18m12.44s CPU  18m24.83s WALL
+
+ 
+   This run was terminated on:  15:41:18   5Jul2026            
+
+=------------------------------------------------------------------------------=
+   JOB DONE.
+=------------------------------------------------------------------------------=

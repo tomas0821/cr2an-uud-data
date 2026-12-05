@@ -1,0 +1,46 @@
+&CONTROL
+  calculation = 'vc-relax'
+  prefix = 'ga_alpha'
+  pseudo_dir = '/home/tomas.rojas_s/pseudo'
+  outdir = './tmp'
+  etot_conv_thr = 1.0d-5
+  forc_conv_thr = 1.0d-4
+  nstep = 200
+/
+&SYSTEM
+  ibrav = 8
+  celldm(1) = 8.54723126
+  celldm(2) = 1.69378731
+  celldm(3) = 1.00022109
+  nat = 8
+  ntyp = 1
+  ecutwfc = 70.0
+  ecutrho = 560.0
+  occupations = 'smearing'
+  smearing = 'marzari-vanderbilt'
+  degauss = 0.015
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_mode = 'local-TF'
+  mixing_beta = 0.2
+  electron_maxstep = 300
+/
+&IONS
+/
+&CELL
+  cell_dofree = 'ibrav'
+/
+ATOMIC_SPECIES
+  Ga  69.723  Ga.pbe-dn-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+  Ga  0.00000000 0.15490000 0.08100000
+  Ga  0.00000000 0.34510000 0.58100000
+  Ga  0.00000000 0.65490000 0.41900000
+  Ga  0.00000000 0.84510000 0.91900000
+  Ga  0.50000000 0.65490000 0.08100000
+  Ga  0.50000000 0.84510000 0.58100000
+  Ga  0.50000000 0.15490000 0.41900000
+  Ga  0.50000000 0.34510000 0.91900000
+K_POINTS automatic
+  8 5 8 0 0 0

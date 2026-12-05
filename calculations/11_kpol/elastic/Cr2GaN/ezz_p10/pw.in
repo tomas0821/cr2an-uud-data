@@ -1,0 +1,72 @@
+&CONTROL
+  calculation = 'relax'
+  prefix = 'Cr2GaN_kpol_ezz_p10'
+  pseudo_dir = '/home/tomas.rojas_s/pseudo'
+  outdir = './tmp'
+  tstress = .true.
+  tprnfor = .true.
+  etot_conv_thr = 1.0d-5
+  forc_conv_thr = 1.0d-4
+  nstep = 200
+/
+&SYSTEM
+  ibrav = 0
+  nat = 24
+  ntyp = 6
+  ecutwfc = 70.0
+  ecutrho = 560.0
+  occupations = 'smearing'
+  smearing = 'marzari-vanderbilt'
+  degauss = 0.015
+  nspin = 2
+  starting_magnetization(1) = 0.4
+  starting_magnetization(2) = -0.4
+  starting_magnetization(5) = -0.2
+  starting_magnetization(6) = 0.2
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_mode = 'local-TF'
+  mixing_beta = 0.2
+  electron_maxstep = 300
+/
+&IONS
+/
+ATOMIC_SPECIES
+  CrP  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  CrR  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Ga  69.723  Ga.pbe-dn-kjpaw_psl.1.0.0.UPF
+  N  14.007  N.pbe-n-kjpaw_psl.1.0.0.UPF
+  CrQ  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  CrS  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+  4.3044327920 2.5383854410 0.0000000000
+  -4.2583429140 2.4585554320 0.0000000000
+  0.0000000000 0.0000000000 12.8658875674
+ATOMIC_POSITIONS crystal
+  CrP  0.3333333300 0.3344186793 0.0923811592
+  CrR  0.3333333300 -0.0010851668 0.5923811821
+  CrR  0.3333333300 -0.0010851668 0.9076188179
+  CrP  0.3333333300 0.3344186793 0.4076188408
+  Ga  0.3333333300 0.3440719950 0.7500000000
+  Ga  0.3333333300 -0.0107390541 0.2500000000
+  N  0.0066378010 0.0033190157 0.0000000267
+  N  0.0066378010 0.0033190157 0.4999999733
+  CrQ  0.6687517834 -0.0002413752 0.0842761986
+  CrS  0.6687517453 0.6689934162 0.5842760967
+  CrS  0.6687517453 0.6689934162 0.9157239033
+  CrQ  0.6687517834 -0.0002413752 0.4157238014
+  Ga  0.6755737212 0.0019748235 0.7500000000
+  Ga  0.6755731056 0.6735976146 0.2500000000
+  N  0.3333333300 0.6666668585 0.0000000225
+  N  0.3333333300 0.6666668585 0.4999999775
+  CrQ  -0.0020851134 0.6643401814 0.0842761986
+  CrS  -0.0020850753 0.3335750109 0.5842760967
+  CrS  -0.0020850753 0.3335750109 0.9157239033
+  CrQ  -0.0020851134 0.6643401814 0.4157238014
+  Ga  -0.0089070512 0.6597344424 0.7500000000
+  Ga  -0.0089064355 0.3313578492 0.2500000000
+  N  0.6600288690 0.3300145448 0.0000000267
+  N  0.6600288690 0.3300145448 0.4999999733
+K_POINTS automatic
+  7 7 2 0 0 0

@@ -1,0 +1,74 @@
+&CONTROL
+  disk_io = 'nowf'
+  calculation = 'scf'
+  prefix = 'Cr2AlN_uud_u15_sp'
+  pseudo_dir = '/home/tomas.rojas_s/pseudo'
+  outdir = './tmp'
+  etot_conv_thr = 1.0d-5
+  forc_conv_thr = 1.0d-4
+  nstep = 200
+/
+&SYSTEM
+  ibrav = 0
+  nat = 24
+  ntyp = 6
+  ecutwfc = 70.0
+  ecutrho = 560.0
+  occupations = 'smearing'
+  smearing = 'marzari-vanderbilt'
+  degauss = 0.015
+  nspin = 2
+  starting_magnetization(1) = 0.4
+  starting_magnetization(2) = -0.4
+  starting_magnetization(5) = -0.2
+  starting_magnetization(6) = 0.2
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_mode = 'local-TF'
+  mixing_beta = 0.2
+  electron_maxstep = 300
+/
+ATOMIC_SPECIES
+  CrP  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  CrR  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Al  26.982  Al.pbe-n-kjpaw_psl.1.0.0.UPF
+  N  14.007  N.pbe-n-kjpaw_psl.1.0.0.UPF
+  CrQ  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  CrS  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+  4.3376347810 2.5697293500 -0.0000000000
+  -4.2810012790 2.4716372460 -0.0000000000
+  0.0000000000 0.0000000000 13.2991466230
+ATOMIC_POSITIONS crystal
+  CrP 0.3333333300 0.3346480893 0.0928102964
+  CrR 0.3333333300 -0.0013147126 0.5928102186
+  CrR 0.3333333300 -0.0013147126 0.9071897814
+  CrP 0.3333333300 0.3346480893 0.4071897036
+  Al 0.3333333300 0.3392188003 0.7500000000
+  Al 0.3333333300 -0.0058855248 0.2500000000
+  N 0.0034875028 0.0017437610 0.0000000544
+  N 0.0034875028 0.0017437610 0.4999999456
+  CrQ 0.6681053183 0.0027392181 0.0860152365
+  CrS 0.6681053529 0.6653660802 0.5860151808
+  CrS 0.6681053529 0.6653660802 0.9139848192
+  CrQ 0.6681053183 0.0027392181 0.4139847635
+  Al 0.6721258238 0.0023816833 0.7500000000
+  Al 0.6721259650 0.6697442297 0.2500000000
+  N 0.3333333300 0.6666666719 0.0000000350
+  N 0.3333333300 0.6666666719 0.4999999650
+  CrQ -0.0014386483 0.6679672399 0.0860152365
+  CrS -0.0014386829 0.3305940674 0.5860151808
+  CrS -0.0014386829 0.3305940674 0.9139848192
+  CrQ -0.0014386483 0.6679672399 0.4139847635
+  Al -0.0054591539 0.6635891995 0.7500000000
+  Al -0.0054592950 0.3309516048 0.2500000000
+  N 0.6631791672 0.3315895883 0.0000000544
+  N 0.6631791672 0.3315895883 0.4999999456
+K_POINTS automatic
+  14 14 3 0 0 0
+HUBBARD (ortho-atomic)
+  U CrP-3d 1.5
+  U CrR-3d 1.5
+  U CrQ-3d 1.5
+  U CrS-3d 1.5

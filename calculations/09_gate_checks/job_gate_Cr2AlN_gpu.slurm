@@ -1,0 +1,28 @@
+#!/bin/bash
+#SBATCH --job-name=gate_Cr2AlN
+#SBATCH --partition=gpu
+#SBATCH --account=c5071
+#SBATCH --qos=gpu
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --gres=gpu:a100:1
+#SBATCH --mem=100G
+#SBATCH --time=1-00:00:00
+#SBATCH --output=slurm-%j.out
+# GPU recipe as 08_gs_closure/job_*_gpu.slurm (validated mnse2 setup): 1 A100, 1 rank x 8 threads, -nk 1 -nd 1.
+module purge
+module load qe/7.5-gpu
+source /opt/nvidia/hpc_sdk/Linux_x86_64/25.3/comm_libs/12.8/hpcx/hpcx-2.22.1/hpcx-init-ompi.sh && hpcx_load
+export PMIX_INSTALL_PREFIX=$OPAL_PREFIX OMPI_MCA_pml=ob1 OMPI_MCA_btl=self,vader,smcuda
+export OMP_NUM_THREADS=8 OMP_PROC_BIND=close OMP_PLACES=cores
+BASE="$SLURM_SUBMIT_DIR"
+echo "$(date) host $(hostname)"; nvidia-smi -L
+while read -r RUN; do
+    [ -z "$RUN" ] && continue
+    cd "$BASE/$RUN" || continue
+    [ -f pw.out ] && grep -q "JOB DONE" pw.out && continue
+    srun --input=none --mpi=pmix -n 1 --cpus-per-task=8 pw.x -nk 1 -nd 1 -inp pw.in > pw.out
+    echo "$(date) $RUN: $(grep -m1 'GPU acceleration' pw.out) | $(grep -c 'JOB DONE' pw.out) done"
+done < "$BASE/runs_gate_Cr2AlN.txt"
+

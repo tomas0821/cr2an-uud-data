@@ -1,0 +1,46 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'fsm_Cr2AlN_m1'
+  pseudo_dir = '/home/tomas.rojas_s/pseudo'
+  outdir = './tmp'
+  tstress = .true.
+  tprnfor = .true.
+/
+&SYSTEM
+  ibrav = 0
+  nat = 8
+  ntyp = 3
+  ecutwfc = 70.0
+  ecutrho = 560.0
+  occupations = 'smearing'
+  smearing = 'marzari-vanderbilt'
+  degauss = 0.015
+  nspin = 2
+  starting_magnetization(1) = 0.1
+  tot_magnetization = 1.0
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_mode = 'local-TF'
+  mixing_beta = 0.2
+  electron_maxstep = 300
+/
+ATOMIC_SPECIES
+  Cr  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Al  26.982  Al.pbe-n-kjpaw_psl.1.0.0.UPF
+  N  14.007  N.pbe-n-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+  2.83118611 0.00000000 0.00000000
+  -1.41559305 2.45187909 0.00000000
+  0.00000000 0.00000000 12.71525254
+ATOMIC_POSITIONS crystal
+  Cr  0.33333333 0.66666667 0.08290932
+  Cr  0.66666667 0.33333333 0.58290932
+  Cr  0.66666667 0.33333333 0.91709068
+  Cr  0.33333333 0.66666667 0.41709068
+  Al  0.33333333 0.66666667 0.75000000
+  Al  0.66666667 0.33333333 0.25000000
+  N  -0.00000000 -0.00000000 0.00000000
+  N  -0.00000000 0.00000000 0.50000000
+K_POINTS automatic
+  12 12 2 0 0 0

@@ -1,0 +1,61 @@
+&CONTROL
+  calculation = 'vc-relax'
+  prefix = 'mode0'
+  pseudo_dir = '/home/tomas.rojas_s/pseudo'
+  outdir = './tmp'
+  etot_conv_thr = 1.0d-5
+  forc_conv_thr = 1.0d-4
+  nstep = 200
+/
+&SYSTEM
+  ibrav = 0
+  nat = 16
+  ntyp = 4
+  ecutwfc = 70.0
+  ecutrho = 560.0
+  occupations = 'smearing'
+  smearing = 'marzari-vanderbilt'
+  degauss = 0.015
+  nspin = 2
+  starting_magnetization(1) = 0.4
+  starting_magnetization(4) = -0.4
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_mode = 'local-TF'
+  mixing_beta = 0.2
+  electron_maxstep = 300
+/
+&IONS
+/
+&CELL
+  cell_dofree = 'all'
+/
+ATOMIC_SPECIES
+  Cr1  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Ga  69.723  Ga.pbe-dn-kjpaw_psl.1.0.0.UPF
+  N  14.007  N.pbe-n-kjpaw_psl.1.0.0.UPF
+  Cr2  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+  5.6424967910 -0.1188100280 0.0000000000
+  -1.4620704490 2.5323803060 0.0000000000
+  -0.0000000000 -0.0000000000 12.8479571900
+ATOMIC_POSITIONS crystal
+  Cr1  0.1484333011 0.6484333012 0.0879703856
+  Cr1  0.3515666989 0.3515666988 0.5879703856
+  Cr1  0.3419942937 0.3419942936 0.9108022164
+  Cr1  0.1580057063 0.6580057063 0.4108022164
+  Ga  0.1785872422 0.6785872422 0.7496577938
+  Ga  0.3214127578 0.3214127578 0.2496577938
+  N  0.0239206597 0.0239206597 0.0062189941
+  N  0.9760786495 0.9760786495 0.5062192255
+  Cr2  0.6484451367 0.6484451368 0.0879829291
+  Cr2  0.8515548633 0.3515548632 0.5879829291
+  Cr2  0.8420063515 0.3420063514 0.9108140697
+  Cr2  0.6579936485 0.6579936486 0.4108140697
+  Ga  0.6785846143 0.6785846143 0.7496559602
+  Ga  0.8214153857 0.3214153857 0.2496559602
+  N  0.5239213505 0.0239213505 0.0062192255
+  N  0.4760793403 0.9760793403 0.5062189941
+K_POINTS automatic
+  6 12 2 0 0 0

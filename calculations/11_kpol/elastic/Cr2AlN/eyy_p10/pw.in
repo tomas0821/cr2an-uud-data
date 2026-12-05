@@ -1,0 +1,76 @@
+&CONTROL
+  calculation = 'relax'
+  prefix = 'Cr2AlN_kpol_eyy_p10'
+  pseudo_dir = '/home/tomas.rojas_s/pseudo'
+  outdir = './tmp'
+  tstress = .true.
+  tprnfor = .true.
+  etot_conv_thr = 1.0d-5
+  forc_conv_thr = 1.0d-4
+  nstep = 200
+/
+&SYSTEM
+  ibrav = 0
+  nat = 24
+  ntyp = 8
+  ecutwfc = 70.0
+  ecutrho = 560.0
+  occupations = 'smearing'
+  smearing = 'marzari-vanderbilt'
+  degauss = 0.015
+  nspin = 2
+  starting_magnetization(1) = 0.161
+  starting_magnetization(2) = -0.161
+  starting_magnetization(5) = 0.166
+  starting_magnetization(6) = 0.236
+  starting_magnetization(7) = -0.236
+  starting_magnetization(8) = -0.166
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_mode = 'local-TF'
+  mixing_beta = 0.2
+  electron_maxstep = 300
+/
+&IONS
+/
+ATOMIC_SPECIES
+  CrA  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  CrB  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Al  26.982  Al.pbe-n-kjpaw_psl.1.0.0.UPF
+  N  14.007  N.pbe-n-kjpaw_psl.1.0.0.UPF
+  CrC  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  CrD  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  CrE  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  CrF  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+  4.2167880120 2.4586598902 0.0000000000
+  -4.2394087310 2.4984882545 0.0000000000
+  0.0000000000 0.0000000000 12.9423805150
+ATOMIC_POSITIONS crystal
+  CrA  0.3332756281 0.3331802696 0.0856224051
+  CrB  0.3333910636 0.0001530825 0.5856224353
+  CrB  0.3333910636 0.0001530825 0.9143775647
+  CrA  0.3332756281 0.3331802696 0.4143775949
+  Al  0.3277213500 0.3261853014 0.7500000000
+  Al  0.3389452453 0.0071480605 0.2500000000
+  N  -0.0024377571 -0.0048750613 0.0000013502
+  N  -0.0024377571 -0.0048750613 0.4999986498
+  CrC  0.6667845520 0.0002025955 0.0856232535
+  CrD  0.6661146027 0.6666407465 0.5913426179
+  CrD  0.6661146027 0.6666407465 0.9086573821
+  CrC  0.6667845520 0.0002025955 0.4143767465
+  Al  0.6681117408 0.0069807716 0.7500000000
+  Al  0.6580322234 0.6667583573 0.2500000000
+  N  0.3333333531 0.6666667004 -0.0000000090
+  N  0.3333333531 0.6666667004 0.5000000090
+  CrE  0.0005520471 0.6666925590 0.0913426089
+  CrF  -0.0001178904 0.3331307503 0.5856232344
+  CrF  -0.0001178904 0.3331307503 0.9143767656
+  CrE  0.0005520471 0.6666925590 0.4086573911
+  Al  0.0086344115 0.6665748841 0.7500000000
+  Al  -0.0014449826 0.3263526156 0.2500000000
+  N  0.6691044067 0.3382083621 -0.0000013637
+  N  0.6691044067 0.3382083621 0.5000013637
+K_POINTS automatic
+  7 7 2 0 0 0

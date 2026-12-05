@@ -1,0 +1,47 @@
+&CONTROL
+  calculation = 'vc-relax'
+  prefix = 'crga4'
+  pseudo_dir = '/home/tomas.rojas_s/pseudo'
+  outdir = './tmp'
+  etot_conv_thr = 1.0d-5
+  forc_conv_thr = 1.0d-4
+  nstep = 200
+/
+&SYSTEM
+  ibrav = 0
+  nat = 5
+  ntyp = 2
+  ecutwfc = 70.0
+  ecutrho = 560.0
+  occupations = 'smearing'
+  smearing = 'marzari-vanderbilt'
+  degauss = 0.015
+  nspin = 2
+  starting_magnetization(1) = 0.3
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_mode = 'local-TF'
+  mixing_beta = 0.2
+  electron_maxstep = 300
+/
+&IONS
+/
+&CELL
+  cell_dofree = 'all'
+/
+ATOMIC_SPECIES
+  Cr  51.996  Cr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  Ga  69.723  Ga.pbe-dn-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+  -2.79904136 -2.79904136 2.79904136
+  -2.79904136 2.79904136 -2.79904136
+  2.79904136 -2.79904136 -2.79904136
+ATOMIC_POSITIONS crystal
+  Cr  0.00000000 0.00000000 0.00000000
+  Ga  0.50000000 0.00000000 0.00000000
+  Ga  -0.00000000 0.50000000 0.00000000
+  Ga  0.00000000 0.00000000 0.50000000
+  Ga  0.50000000 0.50000000 0.50000000
+K_POINTS automatic
+  6 6 6 0 0 0
