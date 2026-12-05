@@ -1,5 +1,7 @@
 # Data for "An up-up-down K-point magnetic state in the nitride MAX phases Cr₂GaN and Cr₂AlN from first principles"
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24868521.svg)](https://doi.org/10.5281/zenodo.24868521)
+
 Tomas Rojas (Universidad de Costa Rica; ORCID 0000-0001-5745-4255; corresponding author, tomas.rojas_s@ucr.ac.cr)
 and Ruhi Thorat (Ohio University; ORCID 0009-0004-1597-004X).
 
