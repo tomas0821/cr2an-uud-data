@@ -73,7 +73,7 @@ python scripts/figs/fig2_distortion.py figures/fig2_distortion.png              
 ```
 
 Run `supp_tables.py` after `reserve_analysis.py`, since Table S4 reads `reserve_results.csv`. With the files in this
-repository, the table scripts reproduce the published tables byte for byte (checked 2026-12-05). The `gen_*.py` scripts
+repository, the table scripts reproduce the published tables byte for byte (checked 2026-12-05, v1.2). The `gen_*.py` scripts
 generated the input files and are included for completeness. The figure scripts use Arial when it is installed in
 `~/.local/share/fonts/arial` and fall back to matplotlib's default font otherwise.
 
