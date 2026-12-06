@@ -108,11 +108,14 @@ def _uud(c, s):
 def _mom(c, s):
     return RES[(c, s, 'uud_m_large_small_muB')]
 (OUT / 'supp_s4_U.tex').write_text(r'''\begin{table}[h]
-\caption{$U$ dependence (Dudarev $U_\mathrm{eff}$ on Cr-$3d$). Top: $E(\text{in-AFM1})-E(\text{in-AFM2})$ (meV/f.u.) from
-variable-cell relaxations on production meshes; every $U>0$ relaxation shows a final-SCF energy jump of $-18$ to
-$-44$~meV/f.u., so these values only show that $U$ reorders the stripes non-monotonically. Bottom: $E(\text{uud})-
+\caption{$U$ dependence (Dudarev $U_\mathrm{eff}$ on Cr-$3d$, ortho-atomic projectors). Top: $E(\text{in-AFM1})-E(\text{in-AFM2})$ (meV/f.u.)
+from the final SCF steps of variable-cell relaxations on production meshes. In every variable-cell relaxation the final SCF
+step, which rebuilds the plane-wave basis on the relaxed cell, differs from the last relaxation step by about
+3~meV/f.u.\ per percent of volume change; it lies lower when the cell expands, as in all $U>0$ relaxations here
+(18--44~meV/f.u., moments unchanged), so these values only show that $U$ reorders the
+stripes non-monotonically. Bottom: $E(\text{uud})-
 E(\text{in-AFM1})$ (meV/f.u.) from fixed-geometry single points on the dense matched meshes ($\sigma=0.015$~Ry) at the
-geometries relaxed at each $U$, and the large/small uud sphere moments ($\mu_\mathrm{B}$). At $U_\mathrm{eff}=1.5$~eV the
+geometries relaxed at each $U$ (residual pressure about 2~kbar), and the large/small uud sphere moments ($\mu_\mathrm{B}$). At $U_\mathrm{eff}=1.5$~eV the
 uud volume is ''' + RES[('Cr2AlN', 'U1.5', 'uud_vol_change_pct')] + r'''\% (Cr$_2$AlN) and ''' + RES[('Cr2GaN', 'U1.5', 'uud_vol_change_pct')] + r'''\% (Cr$_2$GaN) larger than at
 $U=0$, and the in-AFM1 volume of Cr$_2$GaN 8\% larger (49.1~\AA$^3$/f.u.). ud0 and the K ferrimagnet were computed at
 $U=0$ only.}
@@ -137,8 +140,8 @@ uud moments & Cr$_2$AlN & ''' + _mom('Cr2AlN', 'U0') + ' & ' + _mom('Cr2AlN', 'U
 wavefunction cutoff (charge-density cutoff $8\times$), $k$-point density and smearing. The $k$-meshes for the
 $2\times1\times1$ / $1\times1\times1$ cells are $4\times8\times2$ / $8\times8\times2$ (coarse), $6\times12\times2$ /
 $12\times12\times2$ (production) and $8\times16\times3$ / $16\times16\times3$ (dense). Production settings: 70~Ry,
-$\sigma=0.015$~Ry. For the $\sqrt3\times\sqrt3$ margins, production ($7\times7\times2$) and dense ($14\times14\times3$)
-meshes agree within 0.4~meV/f.u.\ at $\sigma=0.015$~Ry; at $\sigma=0.005$~Ry the Cr$_2$AlN uud--ud0 margin is ''' + f"${float(RES[('Cr2AlN', '14x14x3', 'uud-ud0_s005_meV_fu')]):.2f}$" + r''' on
+$\sigma=0.015$~Ry. Production and dense meshes agree within 0.4~meV/f.u.\ for the $\sqrt3\times\sqrt3$ margins ($7\times7\times2$ against
+$14\times14\times3$) and within 1.4~meV/f.u.\ for uud--in-AFM1 at $\sigma=0.015$~Ry; at $\sigma=0.005$~Ry the Cr$_2$AlN uud--ud0 margin is ''' + f"${float(RES[('Cr2AlN', '14x14x3', 'uud-ud0_s005_meV_fu')]):.2f}$" + r''' on
 $14\times14\times3$ and ''' + f"${float(RES[('Cr2AlN', '18x18x4', 'uud-ud0_s005_meV_fu')]):.2f}$" + r'''~meV/f.u.\ on $18\times18\times4$.}
 \centering\small
 \begin{tabular}{lrrrr}

@@ -35,6 +35,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument('out')
 ap.add_argument('--draft', action='store_true')
 ap.add_argument('--panels-only', action='store_true', help='write the raw panel PNGs next to OUT and stop')
+ap.add_argument('--hq', action='store_true', help='option 3 (2026-12-05): heavier Tachyon settings, soft shadows, 1.6x pixels')
+ap.add_argument('--persp', action='store_true', help='option 2 (2026-12-05): panel (a) as a perspective view of two slabs')
 args = ap.parse_args()
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -78,12 +80,13 @@ def element(label):
     return re.match(r'[A-Z][a-z]?', label).group(0)
 
 
-def replicate(cell, labels, frac, mom, n):
-    """n = (n1, n2, n3) copies; returns cartesian positions, elements, moments (Cr only nonzero)."""
+def replicate(cell, labels, frac, mom, n, start=(0, 0, 0)):
+    """n = (n1, n2, n3) copies starting at translation `start`; returns cartesian positions, elements, moments (Cr only
+    nonzero)."""
     P, E, M = [], [], []
-    for i in range(n[0]):
-        for j in range(n[1]):
-            for k in range(n[2]):
+    for i in range(start[0], start[0] + n[0]):
+        for j in range(start[1], start[1] + n[1]):
+            for k in range(start[2], start[2] + n[2]):
                 for lab, f, mu in zip(labels, frac, mom):
                     P.append((f + [i, j, k]) @ cell)
                     E.append(element(lab))
@@ -92,7 +95,7 @@ def replicate(cell, labels, frac, mom, n):
 
 
 def render(pos, el, mom, camera_dir, up, px_w, name, cell_vecs=None, cell_origin=None, pad=1.2, colors=None,
-           bonds=None, arrows=True, half=None):
+           bonds=None, arrows=True, half=None, radii=None, persp=False):
     """Tachyon render, orthographic, framed to the projected extent of the atoms + arrows. Returns RGBA image and the
     screen extent (A) for matplotlib placement."""
     d = np.asarray(camera_dir, float); d /= np.linalg.norm(d)
@@ -123,7 +126,7 @@ def render(pos, el, mom, camera_dir, up, px_w, name, cell_vecs=None, cell_origin
         b.create_property('Color', data=np.asarray(bcol))
         b.create_property('Width', data=np.asarray(bw))
         b.vis.shading = b.vis.Shading.Normal
-    p.create_property('Radius', data=[RAD[e] for e in el])
+    p.create_property('Radius', data=radii if radii is not None else [RAD[e] for e in el])
     for sign, pname, shade in ((1, 'Spin up', UPD), (-1, 'Spin down', DND)):
         if not arrows:
             break
@@ -135,10 +138,22 @@ def render(pos, el, mom, camera_dir, up, px_w, name, cell_vecs=None, cell_origin
                              shading=VectorVis.Shading.Normal)
     pipe = Pipeline(source=StaticSource(data=data))
     pipe.add_to_scene()
-    vp = Viewport(type=Viewport.Type.Ortho, camera_dir=tuple(d), camera_pos=tuple(center - 80 * d), fov=half_h)
-    vp.camera_up = tuple(upv)
-    size = (int(px_w), int(round(px_w * half_h / half_w)))
-    if args.draft:
+    if args.hq:
+        px_w = int(px_w * 1.6)
+    if persp:
+        size = (int(px_w), int(round(px_w * 1.15)))
+        vp = Viewport(type=Viewport.Type.Perspective, camera_dir=tuple(d), camera_pos=tuple(center - 60 * d),
+                      fov=np.radians(24))
+        vp.camera_up = tuple(upv)
+        vp.zoom_all(size=size)
+    else:
+        vp = Viewport(type=Viewport.Type.Ortho, camera_dir=tuple(d), camera_pos=tuple(center - 80 * d), fov=half_h)
+        vp.camera_up = tuple(upv)
+        size = (int(px_w), int(round(px_w * half_h / half_w)))
+    if args.hq:
+        rend = TachyonRenderer(ambient_occlusion=True, ambient_occlusion_brightness=0.8, ambient_occlusion_samples=64,
+                               antialiasing_samples=25, shadows=True, direct_light_intensity=0.9)
+    elif args.draft:
         rend = TachyonRenderer(ambient_occlusion=False, antialiasing_samples=4, shadows=False)
     else:
         rend = TachyonRenderer(ambient_occlusion=True, ambient_occlusion_brightness=0.85, ambient_occlusion_samples=16,
@@ -146,7 +161,14 @@ def render(pos, el, mom, camera_dir, up, px_w, name, cell_vecs=None, cell_origin
     f = TMP / f'{name}.png'
     vp.render_image(size=size, filename=str(f), background=(1, 1, 1), alpha=True, renderer=rend)
     pipe.remove_from_scene()
-    return np.asarray(Image.open(f).convert('RGBA')), [-half_w, half_w, -half_h, half_h], center
+    img = np.asarray(Image.open(f).convert('RGBA'))
+    if persp:                                   # crop to the content and use pixel units for the extent
+        ys, xs = np.nonzero(img[:, :, 3] > 8)
+        m = int(0.03 * max(img.shape[:2]))
+        img = img[max(ys.min() - m, 0):ys.max() + m, max(xs.min() - m, 0):xs.max() + m]
+        h, w = img.shape[:2]
+        return img, [-w / 200, w / 200, -h / 200, h / 200], center
+    return img, [-half_w, half_w, -half_h, half_h], center
 
 
 def slab_rect(cell, labels, frac, mom, n, hw, hh):
@@ -223,14 +245,22 @@ panels = {}
 # (a) side view of the Cr2GaN uud cell along the first sqrt3 supercell vector: translations by it map every Cr sublattice
 # onto itself, so each projected column is one sublattice
 cell, lab, frac, mom = read_state(CALC / '08_gs_closure/kpoint/Cr2GaN/kfaf/pw.out')
-pos, el, mu = replicate(cell, lab, frac, mom, (2, 2, 2))
+pos0, el0, _ = replicate(cell, lab, frac, mom, (2, 2, 2))
 view_a = cell[0]
 d_a = view_a / np.linalg.norm(view_a); r_a = np.cross(d_a, [0, 0, 1.0])
-xs = pos @ r_a                                               # drop boundary images outside the Cr columns
-xcr = xs[el == 'Cr']
+xcr = (pos0 @ r_a)[el0 == 'Cr']                              # window: the Cr columns of the base replica
+pos, el, mu = replicate(cell, lab, frac, mom, (2, 4, 2), start=(0, -1, 0))   # extra images so every layer is complete
+xs = pos @ r_a                                               # drop images outside the Cr columns
 cz = cell[2, 2]
 keep = (xs > xcr.min() - 0.6) & (xs < xcr.max() + 0.6) & (pos[:, 2] > 0.25 * cz - 0.4) & (pos[:, 2] < 1.25 * cz + 0.4)
-panels['a'] = render(pos[keep], el[keep], mu[keep], view_a, (0, 0, 1), 1500, 'a')   # complete Ga|Cr2N|Ga|Cr2N|Ga stack
+if args.persp:                                               # option 2: two slabs of a 2x2 sqrt3 patch, in perspective
+    f2 = frac.copy()
+    f2[:, 2] = np.where(f2[:, 2] > 0.8, f2[:, 2] - 1.0, f2[:, 2])      # whole slabs at z ~ 0 and c/2
+    ppos, pel, pmu = replicate(cell, lab, f2, mom, (2, 2, 2))
+    pk = (ppos[:, 2] > -0.3 * cz) & (ppos[:, 2] < 0.8 * cz)          # Ga | Cr2N | Ga | Cr2N | Ga
+    panels['a'] = render(ppos[pk], pel[pk], pmu[pk], (-0.32, -1.0, -0.22), (0, 0, 1), 1700, 'a', persp=True)
+else:
+    panels['a'] = render(pos[keep], el[keep], mu[keep], view_a, (0, 0, 1), 1500, 'a')   # complete Ga|Cr2N|Ga|Cr2N|Ga stack
 LAYERS_A = [(z - panels['a'][2][2], lab_) for z, lab_ in
             [(0.25 * cz, 'Ga'), (0.5 * cz, 'Cr$_2$N'), (0.75 * cz, 'Ga'), (cz, 'Cr$_2$N'), (1.25 * cz, 'Ga')]]
 
@@ -242,8 +272,9 @@ STATES = [('b', '08_gs_closure/kpoint/Cr2GaN/kfaf/pw.out'),
 XN = {}
 for key, src in STATES:
     pos, el, mu, cols, bonds = slab_scene(src)
+    rad = [RAD['Cr'] * (0.62 + 0.38 * min(abs(m_), 1.9) / 1.9) if e == 'Cr' else RAD[e] for e, m_ in zip(el, mu)]
     panels[key] = render(pos, el, mu, (0, 0, -1), (0, 1, 0), 1300, key, colors=cols, bonds=bonds, arrows=False,
-                         half=(6.6 + 0.6, 5.4 + 0.6))
+                         half=(6.6 + 0.6, 5.4 + 0.6), radii=rad)     # Cr sphere size scales with |m|
     XN[key] = cross_n_counts(src)
     print(f'{key}: cross-N antiparallel per lower Cr {XN[key][0]}, fraction of magnetic pairs {XN[key][1]:.2f}')
 
@@ -268,7 +299,8 @@ TITLES = {'a': r'$\mathbf{(a)}$  Cr$_2$GaN, uud state',
           'c': r'$\mathbf{(c)}$  ud0',
           'd': r'$\mathbf{(d)}$  in-AFM1',
           'e': r'$\mathbf{(e)}$  in-AFM2'}
-SUB = {'a': r'view along a $\sqrt{3}$ supercell axis; c vertical',
+SUB = {'a': (r'two Cr$_2$N slabs, perspective; arrows $\propto m$' if args.persp else
+             r'view along a $\sqrt{3}$ supercell axis; c vertical'),
        'b': r'$\sqrt{3}\times\sqrt{3}$ (K): up–up–down per plane',
        'c': r'$\sqrt{3}\times\sqrt{3}$: one sublattice non-magnetic',
        'd': '2×1 stripe; ' + xn_text('d').replace('cross-N pairs: ', 'cross-N: '),
@@ -279,9 +311,10 @@ ia, ea, _ = panels['a']
 wa = 1.85                                                    # in
 ax = fig.add_axes([0.005, 0.13, wa / FIG_W, 0.80])
 ax.imshow(ia, extent=ea, interpolation='antialiased'); ax.axis('off')
-ax.set_xlim(ea[0], ea[1] + 2.6)
-for y, txt in LAYERS_A:
-    ax.text(ea[1] + 0.2, y, txt, fontsize=6.5, color=MUTED, va='center', ha='left')
+if not args.persp:
+    ax.set_xlim(ea[0], ea[1] + 2.6)
+    for y, txt in LAYERS_A:
+        ax.text(ea[1] + 0.2, y, txt, fontsize=6.5, color=MUTED, va='center', ha='left')
 ax.set_title(TITLES['a'], fontsize=8, pad=3)
 ax.text(0.5, -0.02, SUB['a'], transform=ax.transAxes, ha='center', va='top', fontsize=6.5, color=MUTED)
 x0 = wa / FIG_W + 0.02
@@ -296,13 +329,15 @@ for k, key in enumerate('bcde'):
 hl = [plt.Line2D([], [], marker='o', ls='', ms=6, mfc=UP, mec='none', label='Cr, spin up'),
       plt.Line2D([], [], marker='o', ls='', ms=6, mfc=DN, mec='none', label='Cr, spin down'),
       plt.Line2D([], [], marker='o', ls='', ms=6, mfc=ZERO, mec='none', label='Cr, no moment'),
-      plt.Line2D([], [], marker='o', ls='', ms=6, mfc=lighten(to_rgb(DN), 0.45), mec='none',
-                 label='lower Cr plane (b–e)'),
+      (plt.Line2D([], [], marker='o', ls='', ms=6, mfc=lighten(to_rgb(UP), 0.45), mec='none'),
+       plt.Line2D([], [], marker='o', ls='', ms=6, mfc=lighten(to_rgb(DN), 0.45), mec='none')),
       plt.Line2D([], [], marker='o', ls='', ms=6.5, mfc=COL['Ga'], mec='none', label='Ga'),
       plt.Line2D([], [], marker='o', ls='', ms=4, mfc=COL['N'], mec='none', label='N'),
       plt.Line2D([], [], color=INK, lw=1.8, label='cross-N pair, antiparallel'),
       plt.Line2D([], [], color='#c8c8c8', lw=1.2, label='parallel / non-magnetic')]
-fig.legend(handles=hl, loc='lower center', ncol=4, frameon=False, fontsize=6.5, handletextpad=0.3,
+from matplotlib.legend_handler import HandlerTuple
+labels_hl = [h.get_label() if not isinstance(h, tuple) else 'lower Cr plane (b–e)' for h in hl]
+fig.legend(handles=hl, labels=labels_hl, handler_map={tuple: HandlerTuple(ndivide=None, pad=0.1)}, loc='lower center', ncol=4, frameon=False, fontsize=6.5, handletextpad=0.3,
            columnspacing=1.2, handlelength=1.4, bbox_to_anchor=(0.5, -0.005))
 fig.savefig(args.out, dpi=DPI, facecolor='white')
 fig.savefig(Path(args.out).with_suffix('.pdf'), dpi=DPI, facecolor='white')   # dpi: embedded renders are resampled at this resolution

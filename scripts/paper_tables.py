@@ -85,9 +85,9 @@ for st, cell, desc in ROWS:
     name = '4$\\times$1 double stripe' if st.startswith('4') else st
     lines.append(f'{name} & {cell} & ' + ' & '.join(cells) + ' \\\\')
 (OUT / 'tab1_energies.tex').write_text(r'''\begin{table*}[t]
-\caption{Magnetic configurations screened at $U=0$. $\Delta E$ is the total energy per formula unit relative to the uud
-ground state (meV/f.u.); $|m_\mathrm{Cr}|$ lists the distinct Cr sphere moments of the relaxed state ($\mu_\mathrm{B}$).
-The spin patterns are described in Sec.~\ref{sec:methods} and shown in Fig.~\ref{fig:states}. Unmarked $\Delta E$ values
+\caption{Magnetic configurations screened at $U=0$. $\Delta E$ is the total energy per formula unit relative to uud
+(meV/f.u.); $|m_\mathrm{Cr}|$ lists the distinct Cr sphere moments of the relaxed state ($\mu_\mathrm{B}$).
+The spin patterns are described in Sec.~\ref{sec:configs}, and four of them are shown in Fig.~\ref{fig:states}. Unmarked $\Delta E$ values
 are single-point energies on dense, matched $k$-meshes at $\sigma=0.005$~Ry.}
 \label{tab:energies}
 \centering\small
@@ -219,7 +219,7 @@ for c in ('Cr2AlN', 'Cr2GaN'):
         nu = (3 * B - 2 * G) / (2 * (3 * B + G))
         th = float(deb[(c, dkey)]['Theta_D_K'])
         lines.append(f"{TEX[c] if lab == 'uud' else ''} & {lab} & " + ' & '.join(f'{p[k]:.0f}' for k in ('C11', 'C12', 'C13', 'C33', 'C44', 'C66'))
-                     + f' & {B:.0f} & {G:.0f} & {B / G:.2f} & {sgn(p["C12"] - p["C66"])} & {sgn(p["C13"] - p["C44"])} & {th:.0f} \\\\')
+                     + f' & {B:.0f} & {G:.0f} & {B / G:.2f} & {sgn(p["C12"] - p["C66"])} & {sgn(p["C13"] - p["C44"])} & {int(th + 0.5)} \\\\')
     if c == 'Cr2GaN':                        # NM tensor (hexagonal projection) from 06_referee/ANALYSIS_2026-08-01.md
         p = dict(C11=243, C12=139, C13=144, C33=324, C44=93, C66=52)
         B, G = 182.7, 70.7
@@ -227,12 +227,13 @@ for c in ('Cr2AlN', 'Cr2GaN'):
         nu = (3 * B - 2 * G) / (2 * (3 * B + G))
         th = float(sst[(c, 'NM')]['Theta_D_K'])
         lines.append(' & NM & ' + ' & '.join(f'{p[k]:.0f}' for k in ('C11', 'C12', 'C13', 'C33', 'C44', 'C66'))
-                     + f' & {B:.0f} & {G:.0f} & {B / G:.2f} & {sgn(86.7)} & {sgn(50.4)} & {th:.0f} \\\\')
+                     + f' & {B:.0f} & {G:.0f} & {B / G:.2f} & {sgn(86.7)} & {sgn(50.4)} & {int(th + 0.5)} \\\\')
     lines.append('\\hline')
 (OUT / 'tab4_elastic.tex').write_text(r'''\begin{table*}[t]
 \caption{Elastic constants (GPa; transversely isotropic projection of the full tensor~\cite{browaeys2004}),
 Voigt--Reuss--Hill bulk and shear moduli $B$, $G$ (GPa; from the full tensor), Pugh ratio $B/G$, Cauchy pressures (GPa) and
-elastic Debye temperature $\Theta_D$ (K) at $U=0$. All tensors are Born-stable.}
+elastic Debye temperature $\Theta_D$ (K) at $U=0$. The fit uncertainty is about $\pm3$~GPa on the individual constants (up to about 8~GPa for in-AFM1).
+All tensors are Born-stable.}
 \label{tab:elastic}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\textwidth}

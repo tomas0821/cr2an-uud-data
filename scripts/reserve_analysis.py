@@ -96,6 +96,15 @@ print(f'   {nsteps} SCF steps; E - E(ud0) = {(ph["e_fu"] - ud0["e_fu"]) * RY:+.3
 rows += [('polH', 'Cr2GaN', 'U0', 'E-E(ud0)_meV_fu', round((ph['e_fu'] - ud0['e_fu']) * RY, 3)),
          ('polH', 'Cr2GaN', 'U0', 'E-E(uud polS)_meV_fu', round((ph['e_fu'] - pols['e_fu']) * RY, 1))]
 
+print('4. Cr2GaN hexagonal start restarted from its last geometry and run to convergence (12_reserve/polH_restart)')
+pr = parse(C / '12_reserve/polH_restart/Cr2GaN/pw.out')
+assert pr['done'] and 'bfgs converged' in pr['text'], 'polH restart not converged'
+big_r, small_r = cr_moments(pr)
+print(f'   E - E(uud, polS) = {(pr["e_fu"] - pols["e_fu"]) * RY:+.3f} meV/f.u.; E - E(ud0) = {(pr["e_fu"] - ud0["e_fu"]) * RY:+.1f} meV/f.u.; '
+      f'Cr |m| {small_r:.2f}..{big_r:.2f} muB; net {pr["mom"].sum():+.3f}')
+rows += [('polH_restart', 'Cr2GaN', 'U0', 'E-E(uud polS)_meV_fu', round((pr['e_fu'] - pols['e_fu']) * RY, 3)),
+         ('polH_restart', 'Cr2GaN', 'U0', 'E-E(ud0)_meV_fu', round((pr['e_fu'] - ud0['e_fu']) * RY, 1))]
+
 with open(C / '12_reserve' / 'reserve_results.csv', 'w', newline='') as fh:
     w = csv.writer(fh)
     w.writerow(['test', 'compound', 'setting', 'quantity', 'value'])

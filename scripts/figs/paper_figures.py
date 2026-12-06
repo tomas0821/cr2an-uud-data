@@ -3,7 +3,7 @@
 
 Usage: ~/.venvs/ia-libro/bin/python scripts/figs/paper_figures.py [phonons|electronic|landscape_fig|dos_states|graphical_abstract ...]
   (default: all)
-  -> figures/fig2_phonons, fig3_electronic (main text); figS1_energy_landscape, figS2_dos_states (SM);
+  -> figures/fig3_phonons, fig4_electronic (main text; Fig. 2 is scripts/figs/fig2_distortion.py); figS1_energy_landscape, figS2_dos_states (SM);
      graphical_abstract; each as .pdf and .png
 
 Style: Elsevier double-column width 7.0 in, Arial 6.5-8.5 pt, bold panel letters, one y-scale per axis, thin marks,
@@ -13,8 +13,8 @@ ink text. Categorical colours (dataviz reference palette, validated on white 202
   magnetic states (Figs. S1, S2)  uud #257de0, in-AFM1 #f47230, ud0 #00b894, all other states grey
 Band lines are dark grey so that colour always means a projection or a state.
 
-Fig. 2  Phonon dispersions + element-projected phonon DOS of uud (11_kpol/phonon phonopy_params.yaml).
-Fig. 3  Band structures + stacked PDOS of uud (11_kpol/electronic); DOS curves Gaussian-smoothed (0.025 eV) for display,
+Fig. 3  Phonon dispersions + element-projected phonon DOS of uud (11_kpol/phonon phonopy_params.yaml).
+Fig. 4  Band structures + stacked PDOS of uud (11_kpol/electronic); DOS curves Gaussian-smoothed (0.025 eV) for display,
         N(E_F) read from the unsmoothed tetrahedron DOS.
 Fig. S1 Energy landscape of the U = 0 search as a dot plot, Delta E vs uud (meV/f.u.):
         filled = dense matched meshes (09_gate_checks), sigma = 0.005 Ry (K ferrimagnet: 0.010, no s05 run);
@@ -33,6 +33,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 import xml.etree.ElementTree as ET
+import matplotlib.ticker
 from matplotlib.transforms import blended_transform_factory
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -160,8 +161,10 @@ def landscape_fig():
             fam, dE, dense = L[st]
             col = STATE_COL.get(st, OTHER)
             ax.hlines(yy, 0, dE, color=col, lw=0.8, alpha=0.45)
+            if not dense:
+                ax.errorbar(dE, yy, xerr=5, fmt='none', ecolor=col, elinewidth=0.8, capsize=2, zorder=2)
             ax.plot(dE, yy, ls='none', marker='o', ms=5.2, mew=1.1, mec=col, mfc=col if dense else 'white', zorder=3)
-            ax.text(dE + 5, yy, f'{dE:.0f}', va='center', ha='left', fontsize=6.5, color=INK,
+            ax.text(dE + (8 if not dense else 5), yy, f'{dE:.0f}', va='center', ha='left', fontsize=6.5, color=INK,
                     fontweight='bold' if st == 'uud' else 'normal')
             rows.append((comp, st, fam, round(dE, 2), 'dense' if dense else 'chained'))
         for yh, head in heads:
@@ -182,7 +185,7 @@ def landscape_fig():
     h = [plt.Line2D([], [], ls='none', marker='o', ms=5.2, mew=1.1, mec=OTHER, mfc=OTHER,
                     label='dense matched mesh (σ = 0.005 Ry; K ferrimagnet 0.010 Ry)'),
          plt.Line2D([], [], ls='none', marker='o', ms=5.2, mew=1.1, mec=OTHER, mfc='white',
-                    label='production mesh, chained via in-AFM1')]
+                    label='production mesh, chained via in-AFM1 (±5 meV/f.u.)')]
     fig.legend(handles=h, loc='lower center', ncol=2, frameon=False, fontsize=6.8, bbox_to_anchor=(0.6, -0.01))
     fig.subplots_adjust(left=0.26, right=0.98, bottom=0.2, top=0.92, wspace=0.08)
     save(fig, 'figS1_energy_landscape')
@@ -227,7 +230,7 @@ def phonons():
         axb.set_xticks(ticks, labels)
         axb.set_xlim(0, xoff)
         fmin = min(fr.min() for fr in b['frequencies'])
-        axb.set_ylim(min(-0.3, fmin - 0.3), 20.5)
+        axb.set_ylim(min(-1.0, fmin - 0.3), 20.5)
         panel(axb, 'ab'[k], TEX[comp])
         base = np.zeros_like(f)
         for el, col in (('Cr', C1), (A, C4), ('N', C3)):
@@ -235,8 +238,8 @@ def phonons():
             base = base + proj[el]
         axd.plot(base, f, color=INK, lw=0.45)
         axd.set_xlim(0, 1.05 * base.max())
-        axd.set_xticks([])
-        axd.set_xlabel('DOS', fontsize=7)
+        axd.set_xticks([1.0, 2.0] if base.max() > 2.1 else [1.0])            # no 0 tick: it would collide with 'A'
+        axd.set_xlabel('DOS (THz$^{-1}$ f.u.$^{-1}$)', fontsize=6.5)
         plt.setp(axd.get_yticklabels(), visible=False)
         style(axb); style(axd)
         axd.spines['bottom'].set_visible(True)
@@ -249,7 +252,7 @@ def phonons():
     fig.legend(handles=h, loc='lower center', ncol=4, frameon=False, fontsize=6.8, handlelength=1.2,
                bbox_to_anchor=(0.5, -0.01), title='phonon DOS (stacked, per f.u.)', title_fontsize=6.8)
     fig.subplots_adjust(left=0.07, right=0.99, bottom=0.235, top=0.91)
-    save(fig, 'fig2_phonons')
+    save(fig, 'fig3_phonons')
 
 
 # ------------------------------------------------------------------------------------------ Fig. 3: electronic
@@ -334,7 +337,7 @@ def electronic():
     fig.legend(handles=h, loc='lower center', ncol=5, frameon=False, fontsize=6.8, handlelength=1.2,
                bbox_to_anchor=(0.5, -0.005), title='projected DOS (stacked)', title_fontsize=6.8)
     fig.subplots_adjust(left=0.07, right=0.99, bottom=0.135, top=0.955)
-    save(fig, 'fig3_electronic')
+    save(fig, 'fig4_electronic')
 
 
 # ------------------------------------------------------------------------------------- Fig. S2: DOS of the states
@@ -381,15 +384,16 @@ def graphical_abstract():
     UP, DN, NCOL = '#d95f02', '#7570b3', '#2f4f7f'                # as in render_magnetic_states_ovito.py
     img = np.asarray(Image.open(FIG / 'ga_panels' / 'panel_b.png').convert('RGBA'))
     fig = plt.figure(figsize=(7.0, 3.2))
-    fig.text(0.02, 0.95, 'Up-up-down K-point magnetic order in the nitride MAX phases Cr$_2$GaN and Cr$_2$AlN',
+    fig.text(0.02, 0.95, 'Compensated up-up-down K-point order in the nitride MAX phases Cr$_2$GaN and Cr$_2$AlN',
              fontsize=9, fontweight='bold', color=INK, va='top')
     ax0 = fig.add_axes([0.01, 0.12, 0.36, 0.72])
     ax0.imshow(img); ax0.axis('off')
     h = [plt.Line2D([], [], ls='none', marker='o', ms=5.5, mfc=UP, mec='none', label='Cr, up'),
          plt.Line2D([], [], ls='none', marker='o', ms=5.5, mfc=DN, mec='none', label='Cr, down'),
-         plt.Line2D([], [], ls='none', marker='o', ms=4, mfc=NCOL, mec='none', label='N')]
-    fig.legend(handles=h, loc='lower left', bbox_to_anchor=(0.03, 0.0), ncol=3, frameon=False, fontsize=6.8,
-               columnspacing=1.2)
+         plt.Line2D([], [], ls='none', marker='o', ms=4, mfc=NCOL, mec='none', label='N'),
+         plt.Line2D([], [], color=INK, lw=1.8, label='antiparallel across N')]
+    fig.legend(handles=h, loc='lower left', bbox_to_anchor=(0.01, 0.0), ncol=4, frameon=False, fontsize=6.5,
+               columnspacing=0.9, handletextpad=0.3, handlelength=1.3)
     fig.text(0.19, 0.855, 'one Cr$_2$N slab, top view (pale: lower Cr plane)', fontsize=7, color=MUTED, ha='center')
     ax = fig.add_axes([0.45, 0.16, 0.25, 0.66])
     rows = {}
@@ -411,10 +415,10 @@ def graphical_abstract():
     style(ax)
     x0 = 0.745
     fig.text(x0, 0.80, 'Lowest collinear state found', fontsize=7.8, fontweight='bold', color=INK, va='top')
-    items = ['28–40 meV/f.u. below the\nin-AFM1 stripe',
-             'Cr$_2$GaN: wave vector nearest the\nmeasured spin-density wave;\n$c$ within 0.2% of experiment',
+    items = ['29–39 meV/f.u. below the\nin-AFM1 stripe',
+             'Cr$_2$GaN: K is the high-symmetry\npoint nearest the measured SDW;\n$c$ within 0.2% of experiment',
              'Cr$_2$GaN 10.5 meV/atom below,\nCr$_2$AlN 323 meV/atom above\nthe convex hull',
-             'predicted 0.8–1.7% in-plane\ndistortion awaits diffraction']
+             'predicted 1.6% distortion is absent\nin X-ray data: PBE overestimates\nthe magnetoelastic coupling']
     y = 0.72
     for it in items:
         fig.text(x0, y, '•', fontsize=7.2, color=C1, va='top', fontweight='bold')

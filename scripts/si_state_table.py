@@ -38,7 +38,7 @@ PHON = {
     ('Cr2GaN', 'ud0'): 'not computed',
     ('Cr2AlN', 'uud'): 'stable (min +0.57 THz; random-q +0.37)',
     ('Cr2GaN', 'uud'): 'stable (min +0.42 THz; random-q +0.27)',
-    ('Cr2GaN', 'NM'): 'not computed here',
+    ('Cr2GaN', 'NM'): 'stable at Γ, M, A (DFPT)',  # 06_referee/nm_phonon
 }
 
 
@@ -92,7 +92,7 @@ for comp in ('Cr2AlN', 'Cr2GaN'):
         if dkey and (comp, dkey) in deb:
             b = deb[(comp, dkey)]
             B, G = float(b['B_GPa']), float(b['G_GPa'])
-            r.update(B_GPa=round(B), G_GPa=round(G), BG=f"{float(b['BG']):.3f}", Theta_D_K=round(float(b['Theta_D_K'])))
+            r.update(B_GPa=round(B), G_GPa=round(G), BG=f"{float(b['BG']):.3f}", Theta_D_K=int(float(b['Theta_D_K']) + 0.5))  # half-up: 536.5 (536.52) -> 537
         elif key == 'NM':
             B, G = 182.7, 70.7
             vfu = float(st[(comp, 'NM')]['V_fu_A3'])
